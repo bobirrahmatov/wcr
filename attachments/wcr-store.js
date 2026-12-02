@@ -5,7 +5,7 @@
   'use strict';
   const MAX_BYTES = 2 * 1024 * 1024;
   const MAX_RESOURCES = 2000;
-  const EDITABLE = new Set(['shortLabel', 'category', 'description', 'url', 'type', 'owner', 'cadence', 'metricTags', 'filterNotes', 'shortcuts']);
+  const EDITABLE = new Set(['shortLabel', 'category', 'description', 'url', 'image', 'type', 'owner', 'cadence', 'metricTags', 'filterNotes', 'shortcuts']);
   const copy = value => JSON.parse(JSON.stringify(value));
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   function fault(message, code = 'invalid_input', status = 400) {
@@ -37,11 +37,16 @@
     try { url = new URL(value); } catch (_) { throw fault('Enter an absolute http or https URL.'); }
     if (!/^https?:$/.test(url.protocol) || url.username || url.password || /[\s\\]/.test(value)) throw fault('Use an http or https URL without credentials or spaces.');
   }
+  function validImage(value) {
+    if (value === undefined || value === null) return;
+    if (typeof value !== 'string' || value.length > 160 || value.includes('..') || !/^[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpe?g)$/i.test(value)) throw fault('Use a simple WebP, PNG or JPEG attachment filename of 160 characters or fewer.');
+  }
   function resource(value, names, ids, nested = false) {
     if (!object(value) || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,119}$/.test(value.id || '') || ids.has(value.id)) throw fault('Each resource needs a unique valid ID.');
     ids.add(value.id);
     text(value.shortLabel, 'resource title', 240, true);
     validURL(value.url);
+    validImage(value.image);
     if (value.description !== null && value.description !== undefined) text(value.description, 'description', 4000);
     for (const key of ['sourceLabel', 'sourceLinkText', 'sourceType']) if (value[key] !== undefined) text(value[key], key, 4000);
     for (const key of ['sourceDescription', 'metricTags', 'filterNotes', 'issues']) if (value[key] !== undefined) list(value[key], key);
@@ -80,7 +85,7 @@
     return value;
   }
   function defaults(input) {
-    return Object.assign({ description: '', sourceLabel: '', sourceLinkText: '', sourceDescription: [], type: 'Dashboard', sourceType: '', owner: { names: [], team: null, sourceText: '' }, cadence: null, metricTags: [], filterNotes: [], url: null, urlStatus: 'user_supplied_unverified', sourceImages: [], issues: [], shortcuts: [] }, copy(input));
+    return Object.assign({ description: '', sourceLabel: '', sourceLinkText: '', sourceDescription: [], type: 'Dashboard', sourceType: '', owner: { names: [], team: null, sourceText: '' }, cadence: null, metricTags: [], filterNotes: [], url: null, image: null, urlStatus: 'user_supplied_unverified', sourceImages: [], issues: [], shortcuts: [] }, copy(input));
   }
   function operationKey(operation) {
     const op = copy(operation); delete op.operationId;

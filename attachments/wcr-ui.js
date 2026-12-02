@@ -85,15 +85,22 @@ function matches(resource, query) {
   return query.split(/\s+/).filter(Boolean).every(token => text.includes(token));
 }
 function cardMedia(resource) {
-  const media = window.WCR_MEDIA?.resources?.[resource.id] || window.WCR_MEDIA?.categories?.[resource.category];
-  if (!media || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(webp|png|jpe?g)$/.test(media.file || '')) return null;
+  const media = window.WCR_MEDIA || {};
+  const valid = file => typeof file === 'string' && file.length <= 160 && !file.includes('..') && /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(webp|png|jpe?g)$/i.test(file);
+  const pool = [...new Set(Object.values(media.resources || {}).map(item => item?.file).filter(valid))].sort();
+  let hash = 0;
+  for (const char of resource.id) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0;
+  const files = [...new Set([resource.image, media.resources?.[resource.id]?.file, media.categories?.[resource.category]?.file, pool[hash % pool.length], 'wcr-card-01.webp'].filter(valid))];
   try {
     const base = new URL(root.dataset.mediaBase || 'assets/', window.location.href);
-    const url = new URL(media.file, base);
-    if (url.origin !== window.location.origin || !url.pathname.startsWith(base.pathname)) return null;
-    if (root.dataset.mediaRevision) url.searchParams.set('wcr', root.dataset.mediaRevision);
-    return url.href;
-  } catch (_) { return null; }
+    if (base.origin !== window.location.origin || !/^https?:$/.test(base.protocol) || base.username || base.password) return [];
+    return files.map(file => {
+      const url = new URL(file, base);
+      if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return null;
+      if (root.dataset.mediaRevision) url.searchParams.set('wcr', root.dataset.mediaRevision);
+      return url.href;
+    }).filter(Boolean);
+  } catch (_) { return []; }
 }
 function setCardActions(id, open, restore = false) {
   openActionsId = open ? id : null;
@@ -125,12 +132,17 @@ function render() {
   visible.forEach((resource, index) => {
     const card = el('article', 'resource'); card.dataset.resourceId = resource.id;
     const cover = el('div', 'resource-cover'), controls = el('div', 'card-controls');
-    const src = cardMedia(resource);
-    if (src) {
+    const sources = cardMedia(resource);
+    if (sources.length) {
       const image = document.createElement('img');
       image.alt = ''; image.width = 720; image.height = 360; image.loading = index < 3 ? 'eager' : 'lazy'; image.decoding = 'async';
-      image.addEventListener('error', () => { image.remove(); card.classList.add('no-media'); });
-      image.src = src; cover.append(image);
+      let sourceIndex = 0;
+      image.addEventListener('error', () => {
+        sourceIndex += 1;
+        if (sourceIndex < sources.length) image.src = sources[sourceIndex];
+        else { image.remove(); card.classList.add('no-media'); }
+      });
+      image.src = sources[0]; cover.append(image);
     } else card.classList.add('no-media');
     controls.id = 'card-actions-' + resource.id;
     controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', 'Actions for ' + resource.shortLabel);
@@ -166,8 +178,8 @@ function render() {
     const open = destinationLink(resource), actions = el('div', 'card-actions');
     const details = button('View details', () => showDetails(resource), open ? 'details-secondary' : 'details-action');
     details.setAttribute('aria-label', 'View details for ' + resource.shortLabel); details.dataset.control = 'details';
-    if (open) { open.dataset.control = 'open'; actions.append(open, details); }
-    else { details.append(icon('<path d="M4 12h16m-6-6 6 6-6 6"/>')); actions.append(details, el('span', 'missing-link', 'Link not supplied')); }
+    if (open) { open.classList.add('card-primary-link'); open.dataset.control = 'open'; actions.append(open, details); }
+    else { details.classList.add('card-primary-link'); details.append(icon('<path d="M4 12h16m-6-6 6 6-6 6"/>')); actions.append(details, el('span', 'missing-link', 'Link not supplied')); }
     footer.append(owner, actions); body.append(footer); card.append(cover, body); $('grid').append(card);
   });
   if (!visible.length) {

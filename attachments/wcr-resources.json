@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "metadata": {
     "title": "WCR resource catalogue",
     "schemaVersion": 1,
@@ -196,7 +196,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-01.webp"
     },
     {
       "id": "ccr-cro",
@@ -282,7 +283,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-02.webp"
     },
     {
       "id": "ccr-top-names-citigroup",
@@ -368,7 +370,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-03.webp"
     },
     {
       "id": "ccr-top-names-legal-entity",
@@ -458,7 +461,8 @@
           "The source title says Legal Entity, while the description repeats Citigroup level. Confirm the scope with the owner before final publication."
         ],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-04.webp"
     },
     {
       "id": "ccr-fs-citigroup",
@@ -544,7 +548,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-05.webp"
     },
     {
       "id": "ccr-fs-legal-entity",
@@ -634,7 +639,8 @@
           "The source title says Legal Entity, while the description repeats Citigroup level. Confirm the scope with the owner before final publication."
         ],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-06.webp"
     },
     {
       "id": "country-top-25",
@@ -724,7 +730,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-07.webp"
     },
     {
       "id": "country-ccr",
@@ -802,7 +809,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-08.webp"
     },
     {
       "id": "country-consolidated",
@@ -888,7 +896,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-09.webp"
     },
     {
       "id": "limits-nprc-excess",
@@ -976,7 +985,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-10.webp"
     },
     {
       "id": "limits-utilization",
@@ -1056,7 +1066,8 @@
           "No refresh cadence is stated in the supplied screenshots."
         ],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-11.webp"
     },
     {
       "id": "limits-monitoring",
@@ -1128,7 +1139,8 @@
           "No refresh cadence is stated in the supplied screenshots."
         ],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-12.webp"
     },
     {
       "id": "limits-csl-csc",
@@ -1206,7 +1218,8 @@
           "Monthly appears in the product link title. The screenshot does not state an explicit refresh schedule or data lag; cadence remains null."
         ],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-13.webp"
     },
     {
       "id": "wrma-wealth-dashboard",
@@ -1290,7 +1303,8 @@
         ],
         "issues": [],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-14.webp"
     },
     {
       "id": "wrma-wealth-details",
@@ -1424,7 +1438,8 @@
             ]
           }
         ]
-      }
+      },
+      "image": "wcr-card-15.webp"
     },
     {
       "id": "wrma-wealth-trends",
@@ -1504,7 +1519,8 @@
           "The source says this view is migrating to Oversight Platform. Current availability, replacement URL and migration date are not provided."
         ],
         "shortcuts": []
-      }
+      },
+      "image": "wcr-card-16.webp"
     }
   ],
   "trash": [],
