@@ -7,5 +7,5 @@
   const local = ['127.0.0.1', 'localhost', '[::1]'].includes(root.location.hostname);
   root.WCR_CONFIG = local
     ? { adapter: 'local', endpoint: '/api/wcr/catalogue' }
-    : { adapter: 'confluence', basePath: '/confluence', landingPageId: '3554992309', attachmentPageId: '3460607890', spaceKey: '', fileName: 'wcr-resources.json' };
+    : { adapter: 'confluence', basePath: '/confluence', landingPageId: '3460607890', attachmentPageId: '3554992309', spaceKey: '', fileName: 'wcr-resources.json' };
 })(window);
