@@ -34,9 +34,8 @@
 #wcr .banner-label { position: absolute; left: 0; bottom: 0; min-width: 260px; padding: 19px 40px 21px; border-top-right-radius: 22px; background: var(--blue); color: white; font: 400 clamp(24px, 2.3vw, 32px)/1.2 "Citi-Sans-Display", Arial, sans-serif; text-align: center; letter-spacing: -.02em; }
 #wcr .page-body { padding: 40px clamp(32px, 4vw, 60px) 60px; }
 #wcr .intro { max-width: 880px; margin: 0 auto 24px; text-align: center; }
-#wcr .intro h1 { font-size: clamp(36px, 3.8vw, 48px); margin-bottom: 12px; }
-#wcr .intro .lead { font-size: 21px; color: var(--ink); margin-bottom: 8px; }
-#wcr .intro > p:last-child { color: var(--muted); font-size: 16px; }
+#wcr .intro h1 { font-size: clamp(28px, 3.8vw, 48px); margin-bottom: 12px; }
+#wcr .intro .lead { font-size: 18px; color: var(--muted); margin: 0; }
 #wcr .search-form { display: flex; align-items: center; gap: 10px; min-height: 48px; border: 1px solid var(--line); border-radius: 100px; padding: 5px 5px 5px 14px; background: var(--subtle); max-width: 700px; margin: 0 auto; }
 #wcr .search-form:focus-within { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
 #wcr .search-form > svg { color: var(--muted); }
@@ -159,8 +158,7 @@
   #wcr .surface { margin: 16px 12px 24px; }
   #wcr .banner-label { min-width: 180px; font-size: 26px; padding: 15px 26px; border-top-right-radius: 18px; }
   #wcr .page-body { padding: 30px 18px 36px; }
-  #wcr .intro > p:last-child { font-size: 14px; }
-  #wcr .wide-only { display: none; }
+  #wcr .intro .lead { font-size: 14px; }
   #wcr .search-form { gap: 8px; padding-left: 12px; }
   #wcr .search-form > svg { width: 18px; height: 18px; }
   #wcr .search-form input[type=search] { font-size: 16px; }

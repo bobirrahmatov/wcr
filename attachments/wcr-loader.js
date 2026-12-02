@@ -4,7 +4,7 @@
   const trigger = d.currentScript;
   if (!trigger) return;
   if (w.WCRDeploymentLoader) { w.WCRDeploymentLoader.mount(trigger); return; }
-  const release = '27660e1541a8', timeoutMs = 15000;
+  const release = 'cae91b40aef8', timeoutMs = 15000;
   const assets = new Map();
   let running = false, mounted = false, originalRoot = null;
 
