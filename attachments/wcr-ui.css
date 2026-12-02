@@ -1,0 +1,195 @@
+#wcr { --blue: #255be3; --ink: #17355f; --muted: #5b6c7e; --line: #d5e1ee; --surface: #fff; --subtle: #f0f5f9; color: var(--ink); font: 16px/1.6 "Citi-Sans-Text", Arial, sans-serif; color-scheme: light; }
+#wcr *, #wcr *::before, #wcr *::after { box-sizing: border-box; }
+#wcr [hidden] { display: none !important; }
+#wcr button, #wcr input, #wcr textarea { font: inherit; }
+#wcr button { cursor: pointer; }
+#wcr button:disabled { cursor: default; opacity: .4; }
+#wcr :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+#wcr h1, #wcr h2, #wcr h3 { font-family: "Citi-Sans-Display", Arial, sans-serif; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; color: inherit; margin: 0; }
+#wcr p { margin: 0; }
+#wcr svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#wcr .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The local host fixture; the native macro uses its existing Citi header. */
+#wcr .proposal { padding: 5px 20px; background: #edf2f8; text-align: center; color: var(--muted); font-size: 11px; }
+#wcr .topbar { display: flex; align-items: center; gap: 32px; min-height: 82px; padding: 14px 40px; background: white; border-bottom: 1px solid var(--line); }
+#wcr .brand { display: flex; align-items: center; gap: 20px; font-family: "Citi-Sans-Display", Arial, sans-serif; font-size: 26px; line-height: 1; }
+#wcr .brand img { width: 64px; height: 42px; object-fit: contain; }
+#wcr .brand-divider { width: 1px; height: 30px; background: var(--line); }
+#wcr .nav-label { color: var(--blue); font-size: 14px; }
+#wcr .actions { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+#wcr .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 100px; padding: 10px 22px; min-height: 43px; font-size: 14px; font-weight: 700; line-height: 1.35; background: transparent; color: var(--blue); }
+#wcr .btn.primary { color: white; background: var(--blue); border-color: var(--blue); }
+#wcr .btn.primary:hover { background: #1844b2; }
+#wcr .btn.secondary { border-color: var(--blue); background: white; }
+#wcr .btn.secondary:hover, #wcr .btn.quiet:hover { background: #eaf1ff; }
+#wcr .btn.small { min-height: 32px; padding: 6px 12px; font-size: 12px; border-color: var(--line); }
+#wcr .btn.danger { background: #b42318; color: white; }
+#wcr .btn.danger:hover { background: #901c13; }
+
+/* Mosaic's media-first surface and shared pill search. */
+#wcr .surface { max-width: 1560px; margin: 28px auto 44px; background: var(--surface); border-radius: 20px; overflow: hidden; }
+#wcr .page-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 200px; aspect-ratio: 3.45; border-radius: 20px 20px 0 0; background: var(--subtle); }
+#wcr .page-hero > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+#wcr .banner-label { position: absolute; left: 0; bottom: 0; min-width: 260px; padding: 19px 40px 21px; border-top-right-radius: 22px; background: var(--blue); color: white; font: 400 clamp(24px, 2.3vw, 32px)/1.2 "Citi-Sans-Display", Arial, sans-serif; text-align: center; letter-spacing: -.02em; }
+#wcr .page-body { padding: 40px clamp(32px, 4vw, 60px) 60px; }
+#wcr .intro { max-width: 880px; margin: 0 auto 24px; text-align: center; }
+#wcr .intro h1 { font-size: clamp(36px, 3.8vw, 48px); margin-bottom: 12px; }
+#wcr .intro .lead { font-size: 21px; color: var(--ink); margin-bottom: 8px; }
+#wcr .intro > p:last-child { color: var(--muted); font-size: 16px; }
+#wcr .search-form { display: flex; align-items: center; gap: 10px; min-height: 48px; border: 1px solid var(--line); border-radius: 100px; padding: 5px 5px 5px 14px; background: var(--subtle); max-width: 700px; margin: 0 auto; }
+#wcr .search-form:focus-within { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
+#wcr .search-form > svg { color: var(--muted); }
+#wcr .search-form input[type=search] { appearance: none; border: 0; outline: none; background: transparent; min-width: 0; flex: 1; width: 100%; height: 36px; color: var(--ink); font-size: 15px; line-height: 1.5; }
+#wcr .search-form input::placeholder { color: var(--muted); opacity: 1; }
+#wcr .search-form input::-webkit-search-cancel-button { display: none; }
+#wcr .search-clear { display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); width: 36px; height: 36px; padding: 8px; flex: none; border-radius: 100px; line-height: 1; font-size: 23px; }
+#wcr .search-clear:hover { background: #eaf1ff; color: var(--blue); }
+#wcr .search-submit { min-height: 36px; padding: 6px 17px; font-size: 14px; line-height: 1.5; }
+#wcr .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0 34px; }
+#wcr .filter { border: 1px solid var(--line); border-radius: 100px; background: white; padding: 8px 16px; color: var(--muted); font-size: 13px; }
+#wcr .filter:hover { background: var(--subtle); }
+#wcr .filter[aria-pressed=true] { border-color: var(--blue); background: #eaf1ff; color: var(--blue); }
+#wcr .count { margin-left: 7px; opacity: .8; font-size: 11px; }
+#wcr .section-top { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 24px; }
+#wcr .section-top h2 { font-size: 30px; }
+#wcr .section-top p { color: var(--muted); font-size: 13px; }
+
+/* Photographic resource cards; card management stays separate from navigation. */
+#wcr .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+#wcr .resource { display: flex; flex-direction: column; min-width: 0; border: 1px solid #e0e6ed; border-radius: 20px; background: white; overflow: hidden; box-shadow: 0 2px 6px #17355f03; }
+#wcr .resource:hover { border-color: #bbcde0; box-shadow: 0 8px 24px #17355f0a; }
+#wcr .resource-cover { position: relative; height: 180px; flex: none; background: var(--subtle); }
+#wcr .resource-cover > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; object-fit: cover; object-position: center; }
+#wcr .resource.no-media .resource-cover { height: 48px; background: white; }
+#wcr .resource-body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 25px 26px 26px; }
+#wcr .category-label { color: var(--blue); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 12px; }
+#wcr .resource h3 { font: 400 26px/1.2 "Citi-Sans-Display", Arial, sans-serif; letter-spacing: -.025em; color: var(--ink); margin-bottom: 13px; overflow-wrap: anywhere; }
+#wcr .description { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 18px; overflow-wrap: anywhere; }
+#wcr .meta { color: #64788c; display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.5; margin-bottom: 18px; }
+#wcr .meta svg { width: 14px; height: 14px; margin-top: 1px; }
+#wcr .shortcuts { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+#wcr .shortcut { border: 1px solid var(--line); background: var(--subtle); border-radius: 100px; padding: 5px 10px; font-size: 11px; color: var(--blue); }
+#wcr .card-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: auto; padding-top: 17px; border-top: 1px solid #e2e8ef; }
+#wcr .owner { min-height: 66px; }
+#wcr .owner-label { display: block; color: #6a7c8e; font-size: 10px; letter-spacing: .045em; margin-bottom: 4px; }
+#wcr .owner-name { display: block; font-size: 13px; color: var(--ink); line-height: 1.5; }
+#wcr .owner-team { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 3px; }
+#wcr .card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+#wcr .details-action { display: inline-flex; justify-content: space-between; align-items: center; gap: 15px; min-height: 36px; border: 1px solid var(--blue); border-radius: 100px; padding: 7px 15px; background: transparent; color: var(--blue); font-size: 12px; font-weight: 400; text-decoration: none; }
+#wcr .details-action:hover { background: #eaf1ff; text-decoration: none; }
+#wcr .details-action svg { width: 16px; height: 16px; }
+#wcr .details-secondary { border: 0; background: transparent; padding: 6px 0; color: var(--blue); font-size: 12px; white-space: nowrap; }
+#wcr .details-secondary:hover { text-decoration: underline; text-underline-offset: 3px; }
+#wcr .missing-link { color: #647d92; font-size: 10px; }
+
+/* Desktop management is revealed by pointer hover or keyboard focus. */
+#wcr .card-controls { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid #e1e7ef; border-radius: 100px; background: white; box-shadow: 0 4px 16px #17355f20; }
+#wcr .card-control { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; border-radius: 100px; color: var(--ink); min-height: 34px; padding: 7px 10px; font-size: 12px; line-height: 1.4; }
+#wcr .card-control svg { width: 13px; height: 13px; }
+#wcr .card-control:hover { background: #eaf1ff; color: var(--blue); }
+#wcr .card-control.delete:hover { background: #fff1f0; color: #b42318; }
+#wcr .card-menu-toggle { position: absolute; z-index: 3; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #e1e7ef; border-radius: 50%; padding: 10px; background: white; color: var(--ink); box-shadow: 0 2px 12px #17355f20; }
+#wcr .card-menu-toggle svg { width: 22px; height: 22px; }
+@media (hover: hover) and (pointer: fine) {
+  #wcr .card-menu-toggle { display: none; }
+  #wcr .card-controls { opacity: 0; pointer-events: none; transition: opacity .16s ease; }
+  #wcr .resource:hover .card-controls, #wcr .resource:focus-within .card-controls { opacity: 1; pointer-events: auto; }
+}
+@media (hover: none), (pointer: coarse) {
+  #wcr .card-controls { display: none; top: 61px; }
+  #wcr .resource.actions-open .card-controls { display: flex; }
+  #wcr .card-control { min-height: 44px; padding: 10px 13px; }
+  #wcr .resource.no-media.actions-open .resource-cover { height: 113px; }
+}
+
+/* Catalogue feedback and empty states. */
+#wcr .empty { grid-column: 1/-1; text-align: center; border: 1px dashed var(--line); border-radius: 20px; padding: 48px 24px; }
+#wcr .empty h3 { font-size: 28px; }
+#wcr .empty p { margin: 14px auto 22px; max-width: 490px; color: var(--muted); font-size: 14px; }
+#wcr .footnote { color: var(--muted); font-size: 11px; margin-top: 24px; }
+#wcr .catalogue-message { background: #f1f5fb; border: 1px solid var(--line); padding: 14px 18px; border-radius: 12px; margin-bottom: 24px; font-size: 13px; }
+#wcr .catalogue-message .btn { margin-left: 12px; }
+#wcr .status { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; padding: 12px 20px; box-shadow: 0 4px 18px #17355f33; border-radius: 10px; max-width: 90vw; font-size: 13px; z-index: 10; }
+#wcr .status:empty { display: none; }
+
+/* Resource dialogs and forms. */
+#wcr dialog { padding: 0; border: 1px solid var(--line); box-shadow: 0 20px 70px #112a5045; border-radius: 20px; width: 620px; max-width: calc(100vw - 30px); max-height: calc(100dvh - 40px); color: var(--ink); background: white; }
+#wcr dialog::backdrop { background: #13274060; }
+#wcr .dialog-top { padding: 24px; display: flex; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); }
+#wcr .dialog-top h2 { font-size: 28px; }
+#wcr .dialog-top p { font-size: 12px; color: var(--muted); margin-top: 8px; }
+#wcr .close { margin-left: auto; flex: none; border: 0; background: var(--subtle); color: var(--muted); border-radius: 50%; width: 32px; height: 32px; font-size: 22px; line-height: 1; }
+#wcr .dialog-body { padding: 24px; }
+#wcr .dialog-footer { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--line); padding: 18px 24px; background: #fafbfd; }
+#wcr .field { display: block; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+#wcr .field input, #wcr .field textarea { display: block; margin-top: 7px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--ink); background: white; }
+#wcr .field textarea { resize: vertical; min-height: 90px; }
+#wcr fieldset { border: 0; padding: 0; margin: 0; }
+#wcr legend { font-size: 12px; font-weight: 700; }
+#wcr .radio-group { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0 18px; }
+#wcr .radio-group label { font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: flex; gap: 4px; align-items: center; }
+#wcr .radio-group input { accent-color: var(--blue); }
+#wcr .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+#wcr .detail-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-top: 22px; margin-bottom: 7px; }
+#wcr .detail-label:first-child { margin-top: 0; }
+#wcr .detail-value { font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+#wcr .detail-value ul { padding-left: 17px; margin: 0; }
+#wcr .url { display: block; background: var(--subtle); padding: 12px; border-radius: 8px; white-space: normal; overflow-wrap: anywhere; font-size: 12px; line-height: 1.7; }
+#wcr .detail-note { font-size: 12px; padding: 12px; background: var(--subtle); line-height: 1.7; border-radius: 8px; margin-top: 20px; }
+#wcr .error { color: #b42318; font-size: 12px; margin-bottom: 15px; }
+#wcr .badge { display: inline-block; background: var(--subtle); color: var(--blue); font-size: 11px; border-radius: 4px; padding: 4px 7px; margin: 5px 5px 0 0; }
+#wcr details { margin-top: 20px; }
+#wcr summary { cursor: pointer; font-size: 12px; color: var(--blue); margin-bottom: 12px; }
+#wcr a.details-open { margin-top: 16px; text-decoration: none; }
+#wcr a.details-open svg { width: 16px; height: 16px; }
+#wcr .error:not(:empty) { margin-top: 16px; }
+#wcr .delete-name { font-weight: 700; font-size: 20px; margin-bottom: 18px; overflow-wrap: anywhere; }
+#wcr .trash-item { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+#wcr .trash-item:first-child { padding-top: 0; }
+#wcr .trash-item h3 { font: 700 15px/1.5 "Citi-Sans-Text", Arial, sans-serif; }
+#wcr .trash-item p { color: var(--muted); font-size: 12px; margin-top: 5px; }
+#wcr .trash-item .btn { flex: none; }
+
+/* Layout adaptations keep card reading order unchanged. */
+@media (max-width: 1610px) { #wcr .surface { margin: 28px 24px 40px; } }
+@media (max-width: 1100px) { #wcr .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { #wcr .page-hero { aspect-ratio: 2.5; } #wcr .banner-label { min-width: 210px; padding: 16px 30px; } #wcr .topbar { padding: 15px 24px; gap: 20px; } }
+@media (max-width: 650px) {
+  #wcr .grid { grid-template-columns: 1fr; gap: 24px; }
+  #wcr .topbar { padding: 14px 18px; gap: 14px; flex-wrap: wrap; }
+  #wcr .brand { gap: 12px; font-size: 24px; }
+  #wcr .brand img { width: 52px; height: 34px; }
+  #wcr .nav-label { display: none; }
+  #wcr .actions { width: 100%; justify-content: flex-end; gap: 6px; }
+  #wcr .actions .btn { padding: 9px 12px; min-height: 38px; font-size: 12px; }
+  #wcr .surface { margin: 16px 12px 24px; }
+  #wcr .page-hero { aspect-ratio: 1.8; min-height: 180px; }
+  #wcr .banner-label { min-width: 180px; font-size: 26px; padding: 15px 26px; border-top-right-radius: 18px; }
+  #wcr .page-body { padding: 30px 18px 36px; }
+  #wcr .intro > p:last-child { font-size: 14px; }
+  #wcr .wide-only { display: none; }
+  #wcr .search-form { gap: 8px; padding-left: 12px; }
+  #wcr .search-form > svg { width: 18px; height: 18px; }
+  #wcr .search-form input[type=search] { font-size: 16px; }
+  #wcr .search-submit { padding: 6px 14px; }
+  #wcr .filters { gap: 6px; margin: 20px 0 32px; }
+  #wcr .filter { font-size: 11px; padding: 7px 10px; }
+  #wcr .section-top h2 { font-size: 26px; }
+  #wcr .section-top p { font-size: 11px; }
+  #wcr .resource-cover { height: 175px; }
+  #wcr .resource-body { padding: 23px; }
+  #wcr .resource h3 { font-size: 25px; }
+  #wcr .owner { min-height: 0; }
+  #wcr .form-grid { grid-template-columns: 1fr; gap: 0; }
+  #wcr .dialog-top, #wcr .dialog-body { padding: 20px; }
+  #wcr .trash-item { align-items: flex-start; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { #wcr .card-controls { transition: none; } }
+
+/* Native reader owns the navbar, fonts, sidebar and outer page geometry. */
+#wcr[data-wcr-deployment][hidden] { display: none !important; }
+#wcr[data-wcr-deployment] { width: 100%; min-width: 0; }
+#wcr[data-wcr-deployment] .surface { max-width: none; margin: 0; }
+#wcr[data-wcr-deployment] .wcr-page-actions { display: flex; justify-content: flex-end; padding: 0 0 18px; }
+#wcr[data-wcr-deployment] .actions { flex-wrap: wrap; }

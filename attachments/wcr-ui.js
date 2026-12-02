@@ -1,0 +1,349 @@
+(function () {
+'use strict';
+const root = document.getElementById('wcr');
+if (!root || root.dataset.wcrInitialized) return;
+root.dataset.wcrInitialized = 'true';
+const $ = id => root.querySelector('#' + id);
+let catalogue = null, store = null, activeCategory = '', busy = false;
+let formResource = null, formRevision = null, deleteResource = null, deleteRevision = null;
+let unresolved = null, toastTimer, openActionsId = null;
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function icon(path) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  node.setAttribute('viewBox', '0 0 24 24');
+  node.setAttribute('aria-hidden', 'true');
+  node.innerHTML = path; // Constant, authored SVG paths only.
+  return node;
+}
+function button(label, fn, cls = 'btn small') {
+  const node = el('button', cls, label);
+  node.type = 'button'; node.addEventListener('click', fn);
+  return node;
+}
+function safeDestination(value) {
+  if (typeof value !== 'string' || /[\s\\]/.test(value)) return null;
+  try {
+    const url = new URL(value);
+    return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url.href : null;
+  } catch (_) { return null; }
+}
+function destinationLink(resource, className = 'details-action') {
+  const href = safeDestination(resource.url);
+  if (!href) return null;
+  const link = el('a', className, 'Open dashboard');
+  link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'Open ' + resource.shortLabel + ' dashboard in a new tab');
+  link.append(icon('<path d="M7 17 17 7M7 7h10v10"/>'));
+  return link;
+}
+function cadence(resource) { return resource.cadence?.sourceText || ''; }
+function note(message) {
+  $('status').textContent = message;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('status').textContent = ''; }, 5000);
+}
+function message(text, label, action) {
+  const target = $('catalogue-message');
+  target.replaceChildren(); target.hidden = !text;
+  if (text) target.append(document.createTextNode(text));
+  if (label) target.append(button(label, action, 'btn secondary small'));
+}
+function syncDisabled() {
+  $('add-link').disabled = busy || !catalogue || !!unresolved;
+  $('recently-deleted').disabled = busy || !catalogue;
+  root.querySelectorAll('[data-mutation]').forEach(node => { node.disabled = busy || !!unresolved; });
+  $('resource-form').querySelectorAll('input,textarea,button').forEach(node => {
+    node.disabled = busy || (!!unresolved && !node.hasAttribute('data-close') && node.id !== 'form-recovery');
+  });
+  $('confirm-delete').disabled = busy || !!unresolved;
+  root.querySelectorAll('[data-close]').forEach(node => { node.disabled = busy; });
+  $('grid').setAttribute('aria-busy', String(busy));
+}
+function setBusy(value) { busy = value; syncDisabled(); }
+function focusKey(node) {
+  if (!node?.closest('#wcr')) return null;
+  if (node.id) return { id: node.id };
+  if (node.dataset.category !== undefined) return { category: node.dataset.category };
+  const card = node.closest('[data-resource-id]');
+  return card && node.dataset.control ? { resource: card.dataset.resourceId, control: node.dataset.control } : null;
+}
+function restoreFocus(key) {
+  if (!key) return;
+  if (key.id) { $(key.id)?.focus(); return; }
+  if (key.category !== undefined) {
+    [...$('filters').querySelectorAll('button')].find(node => node.dataset.category === key.category)?.focus(); return;
+  }
+  const card = [...$('grid').querySelectorAll('[data-resource-id]')].find(node => node.dataset.resourceId === key.resource);
+  [...(card?.querySelectorAll('[data-control]') || [])].find(node => node.dataset.control === key.control)?.focus();
+}
+function matches(resource, query) {
+  const text = [resource.shortLabel, resource.sourceLabel, resource.sourceLinkText, resource.category, resource.description, ...(resource.metricTags || []),
+    ...(resource.owner?.names || []), resource.owner?.team, ...(resource.shortcuts || []).map(item => item.shortLabel)].join(' ').toLowerCase();
+  return query.split(/\s+/).filter(Boolean).every(token => text.includes(token));
+}
+function cardMedia(resource) {
+  const media = window.WCR_MEDIA?.resources?.[resource.id] || window.WCR_MEDIA?.categories?.[resource.category];
+  if (!media || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(webp|png|jpe?g)$/.test(media.file || '')) return null;
+  try {
+    const base = new URL(root.dataset.mediaBase || 'assets/', window.location.href);
+    const url = new URL(media.file, base);
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(base.pathname)) return null;
+    if (root.dataset.mediaRevision) url.searchParams.set('wcr', root.dataset.mediaRevision);
+    return url.href;
+  } catch (_) { return null; }
+}
+function setCardActions(id, open, restore = false) {
+  openActionsId = open ? id : null;
+  $('grid').querySelectorAll('[data-resource-id]').forEach(card => {
+    const expanded = card.dataset.resourceId === openActionsId;
+    card.classList.toggle('actions-open', expanded);
+    card.querySelector('.card-menu-toggle')?.setAttribute('aria-expanded', String(expanded));
+  });
+  if (restore) [...$('grid').querySelectorAll('[data-resource-id]')].find(card => card.dataset.resourceId === id)?.querySelector('.card-menu-toggle')?.focus();
+}
+function render() {
+  if (!catalogue) return;
+  const key = focusKey(document.activeElement);
+  const resources = catalogue.resources, query = $('search').value.toLowerCase().trim();
+  const visible = resources.filter(resource => (!activeCategory || resource.category === activeCategory) && matches(resource, query));
+  $('results-title').textContent = activeCategory || (query ? 'Search results' : 'All resources');
+  $('results-count').textContent = visible.length + ' resource' + (visible.length === 1 ? '' : 's');
+  $('clear-search').hidden = !$('search').value;
+  $('recently-deleted').textContent = 'Recently deleted' + (catalogue.trash.length ? ' (' + catalogue.trash.length + ')' : '');
+  $('filters').replaceChildren();
+  [{ name: '', label: 'All resources' }, ...catalogue.categories.map(category => ({ name: category.name, label: category.name }))].forEach(category => {
+    const control = button(category.label, () => { activeCategory = category.name; render(); }, 'filter');
+    control.dataset.category = category.name;
+    control.setAttribute('aria-pressed', String(activeCategory === category.name));
+    control.append(el('span', 'count', category.name ? resources.filter(resource => resource.category === category.name).length : resources.length));
+    $('filters').append(control);
+  });
+  $('grid').replaceChildren();
+  if (!visible.some(resource => resource.id === openActionsId)) openActionsId = null;
+  visible.forEach((resource, index) => {
+    const card = el('article', 'resource'); card.dataset.resourceId = resource.id;
+    const cover = el('div', 'resource-cover'), controls = el('div', 'card-controls');
+    const src = cardMedia(resource);
+    if (src) {
+      const image = document.createElement('img');
+      image.alt = ''; image.width = 720; image.height = 360; image.loading = index < 3 ? 'eager' : 'lazy'; image.decoding = 'async';
+      image.addEventListener('error', () => { image.remove(); card.classList.add('no-media'); });
+      image.src = src; cover.append(image);
+    } else card.classList.add('no-media');
+    controls.id = 'card-actions-' + resource.id;
+    controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', 'Actions for ' + resource.shortLabel);
+    const toggle = button('', () => setCardActions(resource.id, openActionsId !== resource.id), 'card-menu-toggle');
+    toggle.append(icon('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'));
+    toggle.dataset.control = 'menu'; toggle.setAttribute('aria-label', 'Card actions for ' + resource.shortLabel);
+    toggle.setAttribute('aria-controls', controls.id); toggle.setAttribute('aria-expanded', String(openActionsId === resource.id));
+    card.classList.toggle('actions-open', openActionsId === resource.id);
+    const edit = button('Edit', () => openForm(resource), 'card-control');
+    edit.prepend(icon('<path d="m14 4 6 6M4 20l5-1L20 8l-5-5L4 14z"/>'));
+    edit.setAttribute('aria-label', 'Edit ' + resource.shortLabel); edit.dataset.control = 'edit'; edit.dataset.mutation = 'true';
+    const remove = button('Delete', () => confirmDelete(resource), 'card-control delete');
+    remove.prepend(icon('<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>'));
+    remove.setAttribute('aria-label', 'Delete ' + resource.shortLabel); remove.dataset.control = 'delete'; remove.dataset.mutation = 'true';
+    controls.append(edit, remove); cover.append(toggle, controls);
+    const body = el('div', 'resource-body');
+    const heading = el('h3', '', resource.shortLabel); heading.id = 'title-' + resource.id;
+    card.setAttribute('aria-labelledby', heading.id);
+    body.append(el('div', 'category-label', resource.category), heading, el('p', 'description', resource.description));
+    if (cadence(resource)) {
+      const meta = el('div', 'meta'); meta.append(icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), document.createTextNode(cadence(resource))); body.append(meta);
+    }
+    if (resource.shortcuts?.length) {
+      const shortcuts = el('div', 'shortcuts');
+      resource.shortcuts.forEach(item => {
+        const shortcut = button(item.shortLabel, () => showDetails({ ...item, category: resource.category, owner: resource.owner, cadence: resource.cadence, description: 'Shortcut within ' + resource.shortLabel }), 'shortcut');
+        shortcut.setAttribute('aria-label', 'View ' + item.shortLabel + ' shortcut details'); shortcut.dataset.control = 'shortcut-' + item.id; shortcuts.append(shortcut);
+      }); body.append(shortcuts);
+    }
+    const footer = el('footer', 'card-footer'), owner = el('div', 'owner');
+    owner.append(el('span', 'owner-label', 'Product owner'), el('span', 'owner-name', resource.owner?.names?.filter(Boolean).join(' / ') || 'Not supplied'));
+    if (resource.owner?.team) owner.append(el('span', 'owner-team', resource.owner.team));
+    const open = destinationLink(resource), actions = el('div', 'card-actions');
+    const details = button('View details', () => showDetails(resource), open ? 'details-secondary' : 'details-action');
+    details.setAttribute('aria-label', 'View details for ' + resource.shortLabel); details.dataset.control = 'details';
+    if (open) { open.dataset.control = 'open'; actions.append(open, details); }
+    else { details.append(icon('<path d="M4 12h16m-6-6 6 6-6 6"/>')); actions.append(details, el('span', 'missing-link', 'Link not supplied')); }
+    footer.append(owner, actions); body.append(footer); card.append(cover, body); $('grid').append(card);
+  });
+  if (!visible.length) {
+    const empty = el('div', 'empty');
+    if (activeCategory === 'Collateral' && !resources.some(resource => resource.category === 'Collateral') && !query) {
+      empty.append(el('h3', '', 'Collateral resources'), el('p', '', 'No resources have been added to this section.'), button('Add first resource', () => openForm(null, 'Collateral'), 'btn primary'));
+    } else empty.append(el('h3', '', 'No matching resources'), el('p', '', 'Try another title, metric or owner, or clear the search and filters.'), button('Clear search and filters', () => clearSearch(true), 'btn secondary'));
+    $('grid').append(empty);
+  }
+  syncDisabled(); restoreFocus(key);
+}
+function clearSearch(resetCategory = false) { $('search').value = ''; if (resetCategory) activeCategory = ''; render(); $('search').focus(); }
+async function loadCatalogue() {
+  if (busy) return false;
+  setBusy(true);
+  try {
+    if (!window.WCRStore) throw new Error('The catalogue service could not be loaded. Reload this page.');
+    store ||= window.WCRStore.createStore(window.WCR_CONFIG || {});
+    catalogue = await store.load();
+    if ($('storage-context')) $('storage-context').textContent = window.WCR_CONFIG?.adapter === 'local' ? 'Local WCR workspace · Changes are saved to the resource catalogue.' : 'WCR resource catalogue';
+    render(); if (!unresolved) message('');
+    return true;
+  } catch (error) {
+    const text = error.code === 'configuration_required' ? 'Open WCR through its configured local server or Confluence page.' : error.message;
+    message(text, 'Retry loading', loadCatalogue);
+    if (!catalogue) { $('grid').replaceChildren(el('div', 'empty', 'Resources could not be loaded. Your catalogue has not been changed.')); $('results-count').textContent = ''; }
+    return false;
+  } finally { setBusy(false); }
+}
+function showDetails(resource) {
+  $('details-title').textContent = resource.shortLabel;
+  $('details-subtitle').textContent = resource.category + ' · ' + (resource.type || 'Resource');
+  const body = $('details-body'); body.replaceChildren();
+  const row = (label, value) => { if (value) body.append(el('p', 'detail-label', label), el('div', 'detail-value', value)); };
+  row('Purpose', resource.description);
+  row('Product owner', [...(resource.owner?.names || []), resource.owner?.team].filter(Boolean).join(' · '));
+  row('Reporting cadence', cadence(resource) || 'Not supplied');
+  row('Original source title', /^https?:/i.test(resource.sourceLinkText || '') ? resource.sourceLabel : resource.sourceLinkText || resource.sourceLabel);
+  body.append(el('p', 'detail-label', 'Destination'), el('code', 'url', resource.url || 'A destination URL has not been supplied.'));
+  const supplied = resource.urlStatus === 'user_supplied_unverified';
+  body.append(el('p', 'detail-note', resource.url ? (supplied ? 'This destination was entered in the catalogue and has not been tested.' : 'This URL was transcribed from the source image and has not been tested.') : 'A destination URL is required before this resource can be opened.'));
+  const open = destinationLink(resource, 'btn secondary details-open');
+  if (open) body.append(open);
+  if (resource.metricTags?.length) { const tags = el('div'); resource.metricTags.forEach(tag => tags.append(el('span', 'badge', tag))); body.append(tags); }
+  if (resource.sourceDescription?.length || resource.filterNotes?.length || resource.issues?.length) {
+    const details = el('details'); details.append(el('summary', '', 'View original source notes'));
+    const list = el('ul', 'detail-value'); [...(resource.sourceDescription || []), ...(resource.filterNotes || []), ...(resource.issues || [])].forEach(text => list.append(el('li', '', text))); details.append(list); body.append(details);
+  }
+  $('details-dialog').showModal();
+}
+function fillForm(resource, category) {
+  const form = $('resource-form'); form.reset();
+  form.elements.title.value = resource?.shortLabel || '';
+  form.elements.url.value = resource?.url || ''; form.elements.url.required = !resource; $('url-required').hidden = !!resource;
+  form.elements.description.value = resource?.description || '';
+  form.elements.owner.value = resource?.owner?.names?.join(' / ') || '';
+  form.elements.team.value = resource?.owner?.team || '';
+  form.elements.cadence.value = resource ? cadence(resource) : '';
+  $('category-options').replaceChildren();
+  catalogue.categories.forEach(item => {
+    const label = el('label'), input = document.createElement('input'); input.type = 'radio'; input.name = 'category'; input.value = item.name; input.required = true; input.checked = item.name === (resource?.category || category);
+    label.append(input, document.createTextNode(item.name)); $('category-options').append(label);
+  });
+}
+function clearErrors(kind) { $(kind + '-error').textContent = ''; $(kind + '-recovery').hidden = true; $(kind + '-recovery').onclick = null; }
+function openForm(resource = null, category = activeCategory || 'WCR') {
+  if (busy || unresolved || !catalogue) return;
+  formResource = resource ? structuredClone(resource) : null; formRevision = catalogue.revision;
+  $('form-title').textContent = resource ? 'Edit resource' : 'Add resource';
+  $('form-subtitle').textContent = 'Save changes to the resource catalogue.';
+  clearErrors('form'); $('form-draft')?.remove(); fillForm(resource, category); $('form-dialog').showModal();
+}
+function formValues() {
+  const values = new FormData($('resource-form'));
+  const title = String(values.get('title') || '').trim(), url = String(values.get('url') || '').trim();
+  if (!title) throw new Error('Enter a resource title.');
+  if (url) { let parsed; try { parsed = new URL(url); } catch (_) { throw new Error('Enter a complete HTTPS URL.'); } if (parsed.protocol !== 'https:' || parsed.username || parsed.password || /[\s\\]/.test(url)) throw new Error('Use an HTTPS URL without credentials or spaces.'); }
+  else if (!formResource) throw new Error('Enter a destination URL.');
+  return { shortLabel: title, url: url || null, category: values.get('category'), description: String(values.get('description') || '').trim(),
+    owner: { names: String(values.get('owner') || '').split('/').map(name => name.trim()).filter(Boolean), team: String(values.get('team') || '').trim() || null },
+    cadence: String(values.get('cadence') || '').trim() };
+}
+function formOperation() {
+  const fields = formValues();
+  if (!formResource) return { type: 'create', expectedRevision: formRevision, resource: { ...fields, type: 'Dashboard', cadence: fields.cadence ? { sourceText: fields.cadence } : null, shortcuts: [], metricTags: [], filterNotes: [] } };
+  const patch = {};
+  for (const key of ['shortLabel', 'url', 'category', 'description']) if (fields[key] !== formResource[key]) patch[key] = fields[key];
+  if (JSON.stringify(fields.owner.names) !== JSON.stringify(formResource.owner.names) || fields.owner.team !== formResource.owner.team) patch.owner = { ...formResource.owner, ...fields.owner };
+  if (fields.cadence !== cadence(formResource)) patch.cadence = fields.cadence ? { sourceText: fields.cadence } : null;
+  return Object.keys(patch).length ? { type: 'update', id: formResource.id, patch, expectedRevision: formRevision } : null;
+}
+async function reloadConflict(kind) {
+  const draft = kind === 'form' ? [...new FormData($('resource-form')).entries()] : null;
+  const id = formResource?.id;
+  if (!(await loadCatalogue())) return;
+  clearErrors(kind);
+  if (kind === 'form') {
+    const current = id ? catalogue.resources.find(resource => resource.id === id) : null;
+    if (id && !current) { $('form-save').disabled = true; $('form-error').textContent = 'This resource was deleted. Your draft is retained below.'; }
+    else { formResource = current ? structuredClone(current) : null; formRevision = catalogue.revision; fillForm(current, activeCategory || 'WCR'); $('form-subtitle').textContent = 'Latest values loaded. Review them before saving.'; }
+    $('form-draft')?.remove(); const details = el('details'); details.id = 'form-draft'; details.open = true; details.append(el('summary', '', 'Your unsaved draft'));
+    const list = el('dl', 'detail-value'); draft.forEach(([key, value]) => { list.append(el('dt', '', key), el('dd', '', value)); }); details.append(list); $('form-error').before(details);
+  } else if (kind === 'delete') { $('delete-dialog').close(); note('Latest catalogue loaded. Review the resource before deleting it.'); }
+  else renderTrash();
+}
+function mutationError(error, kind, operation, onSuccess) {
+  const target = $(kind + '-error'), recovery = $(kind + '-recovery');
+  target.textContent = error.message || 'The change could not be saved.';
+  recovery.hidden = false;
+  if (error.code === 'revision_conflict' || error.code === 'not_found') {
+    target.textContent += ' Load the latest catalogue to review the current values.';
+    recovery.textContent = 'Load latest catalogue'; recovery.onclick = () => reloadConflict(kind);
+  } else if (['save_uncertain', 'network_error', 'timeout', 'invalid_response'].includes(error.code) || error.status >= 500) {
+    unresolved = { operation, kind, onSuccess };
+    target.textContent = 'The save could not be confirmed. Retry this same change to check its outcome before making another change.';
+    recovery.textContent = 'Retry this change'; recovery.onclick = retryPending;
+    message('A catalogue change needs to be checked before further edits.', 'Retry this change', retryPending);
+  } else { recovery.textContent = 'Try again'; recovery.onclick = () => mutate(operation, kind, onSuccess); }
+}
+async function retryPending() { if (unresolved && !busy) await mutate(unresolved.operation, unresolved.kind, unresolved.onSuccess); }
+async function mutate(operation, kind, onSuccess) {
+  if (busy) return;
+  clearErrors(kind); setBusy(true);
+  const saveButton = kind === 'form' ? $('form-save') : kind === 'delete' ? $('confirm-delete') : null;
+  const oldLabel = saveButton?.textContent; if (saveButton) saveButton.textContent = 'Saving…';
+  let succeeded = false;
+  try {
+    catalogue = await store.mutate(operation); unresolved = null; message(''); render(); succeeded = true;
+  } catch (error) { mutationError(error, kind, operation, onSuccess); }
+  finally { if (saveButton) saveButton.textContent = oldLabel; setBusy(false); }
+  if (succeeded) onSuccess();
+}
+function confirmDelete(resource) {
+  if (busy || unresolved) return;
+  deleteResource = resource; deleteRevision = catalogue.revision; clearErrors('delete');
+  $('delete-name').textContent = resource.shortLabel; $('delete-dialog').showModal();
+}
+function renderTrash() {
+  const list = $('trash-list'); list.replaceChildren();
+  if (!catalogue.trash.length) { list.append(el('p', 'detail-value', 'No deleted resources.')); return; }
+  catalogue.trash.slice().reverse().forEach(entry => {
+    const row = el('div', 'trash-item'), copy = el('div'); copy.append(el('h3', '', entry.resource.shortLabel), el('p', '', entry.resource.category));
+    const restore = button('Restore', () => mutate({ type: 'restore', id: entry.resource.id, expectedRevision: catalogue.revision }, 'trash', () => { renderTrash(); ($('trash-list').querySelector('button') || $('trash-dialog').querySelector('[data-close]')).focus(); note('Resource restored.'); }), 'btn secondary small');
+    restore.setAttribute('aria-label', 'Restore ' + entry.resource.shortLabel); restore.dataset.mutation = 'true'; row.append(copy, restore); list.append(row);
+  }); syncDisabled();
+}
+$('resource-form').addEventListener('submit', event => {
+  event.preventDefault(); if (busy || unresolved) return;
+  try { const operation = formOperation(); if (!operation) { $('form-dialog').close(); note('No changes to save.'); return; }
+    mutate(operation, 'form', () => { $('form-dialog').close(); note(operation.type === 'create' ? 'Resource added.' : 'Resource updated.'); $('add-link').focus(); });
+  } catch (error) { $('form-error').textContent = error.message; }
+});
+$('confirm-delete').addEventListener('click', () => { if (deleteResource) mutate({ type: 'delete', id: deleteResource.id, expectedRevision: deleteRevision }, 'delete', () => { $('delete-dialog').close(); note('Resource moved to Recently deleted.'); $('results-title').focus(); }); });
+$('recently-deleted').addEventListener('click', () => { clearErrors('trash'); renderTrash(); $('trash-dialog').showModal(); });
+$('add-link').addEventListener('click', () => openForm());
+$('search').addEventListener('input', render);
+$('search-form').addEventListener('submit', event => { event.preventDefault(); render(); });
+$('clear-search').addEventListener('click', () => clearSearch());
+root.querySelectorAll('[data-close]').forEach(control => control.addEventListener('click', () => control.closest('dialog').close()));
+root.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); }));
+root.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && openActionsId && !event.target.closest('dialog')) {
+    event.preventDefault(); setCardActions(openActionsId, false, true);
+  }
+});
+root.addEventListener('pointerdown', event => {
+  if (!openActionsId || event.target.closest('dialog')) return;
+  const card = event.target.closest('[data-resource-id]');
+  if (card?.dataset.resourceId !== openActionsId) setCardActions(openActionsId, false);
+});
+loadCatalogue();
+
+}());
+
+/* The loader checks synchronous setup, while the UI owns catalogue errors. */
+if (document.getElementById("wcr")?.dataset.wcrInitialized === "true") document.getElementById("wcr").dataset.wcrRuntimeReady = "true";
