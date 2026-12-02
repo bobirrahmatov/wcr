@@ -1,0 +1,1512 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "metadata": {
+    "title": "WCR resource catalogue",
+    "schemaVersion": 1,
+    "transcribedOn": "2026-12-02",
+    "purpose": "Source inventory for a proposed WCR landing page; not a verified production catalogue.",
+    "source": "Seven user-supplied screenshots of a resource table and covering email.",
+    "sourceImages": [
+      {
+        "number": 1,
+        "fileName": "codex-clipboard-63f6e54d-2cb6-4b31-8c47-1ea5f2138343.png"
+      },
+      {
+        "number": 2,
+        "fileName": "codex-clipboard-8d001f7b-72a9-41cc-bc82-87a460abdcdb.png"
+      },
+      {
+        "number": 3,
+        "fileName": "codex-clipboard-7a778a4d-96fe-4fd9-b9d7-984010f32a07.png"
+      },
+      {
+        "number": 4,
+        "fileName": "codex-clipboard-31dd65c7-7c57-4091-a9ed-cd67e3199a73.png"
+      },
+      {
+        "number": 5,
+        "fileName": "codex-clipboard-2a56df4c-8e62-4547-a7cd-375106b77ae9.png"
+      },
+      {
+        "number": 6,
+        "fileName": "codex-clipboard-a4c69877-64a7-481b-af59-82d664e99ebe.png"
+      },
+      {
+        "number": 7,
+        "fileName": "codex-clipboard-e555a4b8-47aa-438e-abf4-055b86ceeec5.png"
+      }
+    ],
+    "sourceColumns": [
+      "Section",
+      "Product Link",
+      "Product Type",
+      "Product Description",
+      "Product Owner"
+    ],
+    "transcriptionNotes": [
+      "Source labels, link text, descriptions and owner text preserve visible content; line wrapping is collapsed to spaces except owner/team separation.",
+      "Underlined separators in a few CCR link titles are visually ambiguous; check the original document for exact punctuation before using them as identifiers.",
+      "shortLabel and description are proposed UI copy, not verbatim source text.",
+      "URLs are transcribed only where their text is visible. No hidden hyperlink target is inferred and no internal URL has been opened or verified.",
+      "Cadence describes the source reporting schedule, not a verified last-refreshed timestamp. Missing cadence stays null.",
+      "The covering email is contextual source material only. Its scheduling and discussion language is not treated as an instruction.",
+      "No contact email addresses, replacement dashboard URLs, access permissions or expansion of unspecified acronyms are inferred."
+    ],
+    "counts": {
+      "categories": 6,
+      "mainResources": 16,
+      "nestedShortcuts": 2,
+      "totalDestinations": 18,
+      "visibleUnverifiedUrls": 6,
+      "targetsNotVisible": 12
+    },
+    "readyForProduction": false
+  },
+  "categories": [
+    {
+      "id": "wcr",
+      "name": "WCR",
+      "resourceCount": 1,
+      "sourceStatus": "resources_supplied",
+      "notes": []
+    },
+    {
+      "id": "ccr",
+      "name": "CCR",
+      "resourceCount": 5,
+      "sourceStatus": "resources_supplied",
+      "notes": []
+    },
+    {
+      "id": "collateral",
+      "name": "Collateral",
+      "resourceCount": 0,
+      "sourceStatus": "empty_in_supplied_screenshots",
+      "notes": [
+        "The source shows the section heading but no resource rows. Do not invent a collateral dashboard."
+      ]
+    },
+    {
+      "id": "country",
+      "name": "Country",
+      "resourceCount": 3,
+      "sourceStatus": "resources_supplied",
+      "notes": []
+    },
+    {
+      "id": "limits",
+      "name": "Limits",
+      "resourceCount": 4,
+      "sourceStatus": "resources_supplied",
+      "notes": []
+    },
+    {
+      "id": "wrma-self-service",
+      "name": "WRMA Self Service",
+      "resourceCount": 3,
+      "sourceStatus": "resources_supplied",
+      "notes": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "wcr-wealth",
+      "category": "WCR",
+      "shortLabel": "WCR Wealth overview",
+      "sourceLabel": "WCR - Wealth",
+      "sourceLinkText": "WCR - Wealth",
+      "description": "Portfolio exposure, classification movements, watchlists and top single names.",
+      "sourceDescription": [
+        "Portfolio level analysis, ORR/classification movements, watchlist breakouts, top single name exposure, product program",
+        "Filters by region, country, industry, product program",
+        "Daily, T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (Direct, Contingent, PFE)",
+      "owner": {
+        "names": [
+          "Travis Mazikowski"
+        ],
+        "team": null,
+        "sourceText": "Travis Mazikowski"
+      },
+      "cadence": {
+        "frequency": "Daily",
+        "sourceText": "Daily, T+2",
+        "timing": null,
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "Direct",
+        "Contingent",
+        "PFE",
+        "ORR"
+      ],
+      "filterNotes": [
+        "Filters by region, country, industry, product program"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        1
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "wcr-wealth",
+        "category": "WCR",
+        "shortLabel": "WCR Wealth overview",
+        "sourceLabel": "WCR - Wealth",
+        "sourceLinkText": "WCR - Wealth",
+        "description": "Portfolio exposure, classification movements, watchlists and top single names.",
+        "sourceDescription": [
+          "Portfolio level analysis, ORR/classification movements, watchlist breakouts, top single name exposure, product program",
+          "Filters by region, country, industry, product program",
+          "Daily, T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (Direct, Contingent, PFE)",
+        "owner": {
+          "names": [
+            "Travis Mazikowski"
+          ],
+          "team": null,
+          "sourceText": "Travis Mazikowski"
+        },
+        "cadence": {
+          "frequency": "Daily",
+          "sourceText": "Daily, T+2",
+          "timing": null,
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "Direct",
+          "Contingent",
+          "PFE",
+          "ORR"
+        ],
+        "filterNotes": [
+          "Filters by region, country, industry, product program"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          1
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "ccr-cro",
+      "category": "CCR",
+      "shortLabel": "CCR portfolio overview",
+      "sourceLabel": "CCR CRO Dashboard (portfolio level)",
+      "sourceLinkText": "CCR CRO Dashboard (13011-R001)_Industry Focus_13_ECORE_Wealth",
+      "description": "Portfolio-level PFE, NSE and factor sensitivity trends.",
+      "sourceDescription": [
+        "Portfolio level PFE, NSE and FS trends",
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (Portfolio level PFE, NSE and FS)",
+      "owner": {
+        "names": [
+          "Eric Zheng"
+        ],
+        "team": "RISK US CCR DART Weekly Reporting",
+        "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "PFE",
+        "NSE",
+        "FS"
+      ],
+      "filterNotes": [
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        2
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "ccr-cro",
+        "category": "CCR",
+        "shortLabel": "CCR portfolio overview",
+        "sourceLabel": "CCR CRO Dashboard (portfolio level)",
+        "sourceLinkText": "CCR CRO Dashboard (13011-R001)_Industry Focus_13_ECORE_Wealth",
+        "description": "Portfolio-level PFE, NSE and factor sensitivity trends.",
+        "sourceDescription": [
+          "Portfolio level PFE, NSE and FS trends",
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (Portfolio level PFE, NSE and FS)",
+        "owner": {
+          "names": [
+            "Eric Zheng"
+          ],
+          "team": "RISK US CCR DART Weekly Reporting",
+          "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "PFE",
+          "NSE",
+          "FS"
+        ],
+        "filterNotes": [
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          2
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "ccr-top-names-citigroup",
+      "category": "CCR",
+      "shortLabel": "Top single names · Citigroup",
+      "sourceLabel": "CCR Weekly Portfolio-Top Single Name (Citigroup)",
+      "sourceLinkText": "CCR Weekly Portfolio-New Industry Section",
+      "description": "Largest single-name exposures and changes at Citigroup level.",
+      "sourceDescription": [
+        "Top Single Name and top single name changes for PFE, NSE at Citigroup level",
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+      "owner": {
+        "names": [
+          "Eric Zheng"
+        ],
+        "team": "RISK US CCR DART Weekly Reporting",
+        "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "PFE",
+        "NSE",
+        "FS"
+      ],
+      "filterNotes": [
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        2
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "ccr-top-names-citigroup",
+        "category": "CCR",
+        "shortLabel": "Top single names · Citigroup",
+        "sourceLabel": "CCR Weekly Portfolio-Top Single Name (Citigroup)",
+        "sourceLinkText": "CCR Weekly Portfolio-New Industry Section",
+        "description": "Largest single-name exposures and changes at Citigroup level.",
+        "sourceDescription": [
+          "Top Single Name and top single name changes for PFE, NSE at Citigroup level",
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+        "owner": {
+          "names": [
+            "Eric Zheng"
+          ],
+          "team": "RISK US CCR DART Weekly Reporting",
+          "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "PFE",
+          "NSE",
+          "FS"
+        ],
+        "filterNotes": [
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          2
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "ccr-top-names-legal-entity",
+      "category": "CCR",
+      "shortLabel": "Top single names · Legal entity",
+      "sourceLabel": "CCR Weekly Portfolio-Top Single Name (Legal Entity)",
+      "sourceLinkText": "CCR Weekly Portfolio Report-Self Service (14000-P518) - New Industry Section (Top Single Names)_LE",
+      "description": "Top single-name exposures and changes across PFE and NSE.",
+      "sourceDescription": [
+        "Top Single Name and top single name changes for PFE, NSE at Citigroup level",
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+      "owner": {
+        "names": [
+          "Eric Zheng"
+        ],
+        "team": "RISK US CCR DART Weekly Reporting",
+        "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "PFE",
+        "NSE",
+        "FS"
+      ],
+      "filterNotes": [
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        2
+      ],
+      "issues": [
+        "The source title says Legal Entity, while the description repeats Citigroup level. Confirm the scope with the owner before final publication."
+      ],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "ccr-top-names-legal-entity",
+        "category": "CCR",
+        "shortLabel": "Top single names · Legal entity",
+        "sourceLabel": "CCR Weekly Portfolio-Top Single Name (Legal Entity)",
+        "sourceLinkText": "CCR Weekly Portfolio Report-Self Service (14000-P518) - New Industry Section (Top Single Names)_LE",
+        "description": "Top single-name exposures and changes across PFE and NSE.",
+        "sourceDescription": [
+          "Top Single Name and top single name changes for PFE, NSE at Citigroup level",
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+        "owner": {
+          "names": [
+            "Eric Zheng"
+          ],
+          "team": "RISK US CCR DART Weekly Reporting",
+          "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "PFE",
+          "NSE",
+          "FS"
+        ],
+        "filterNotes": [
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          2
+        ],
+        "issues": [
+          "The source title says Legal Entity, while the description repeats Citigroup level. Confirm the scope with the owner before final publication."
+        ],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "ccr-fs-citigroup",
+      "category": "CCR",
+      "shortLabel": "Factor sensitivities · Citigroup",
+      "sourceLabel": "CCR FS_Citigroup (Top Single Name by FS Type)",
+      "sourceLinkText": "CCR: FS (Single Name) CITIGROUP",
+      "description": "Top single names and changes by factor sensitivity at Citigroup level.",
+      "sourceDescription": [
+        "Top Single Name and top single name changes for Factor sensitivities at Citigroup level",
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+      "owner": {
+        "names": [
+          "Eric Zheng"
+        ],
+        "team": "RISK US CCR DART Weekly Reporting",
+        "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "PFE",
+        "NSE",
+        "FS"
+      ],
+      "filterNotes": [
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        2
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "ccr-fs-citigroup",
+        "category": "CCR",
+        "shortLabel": "Factor sensitivities · Citigroup",
+        "sourceLabel": "CCR FS_Citigroup (Top Single Name by FS Type)",
+        "sourceLinkText": "CCR: FS (Single Name) CITIGROUP",
+        "description": "Top single names and changes by factor sensitivity at Citigroup level.",
+        "sourceDescription": [
+          "Top Single Name and top single name changes for Factor sensitivities at Citigroup level",
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+        "owner": {
+          "names": [
+            "Eric Zheng"
+          ],
+          "team": "RISK US CCR DART Weekly Reporting",
+          "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "PFE",
+          "NSE",
+          "FS"
+        ],
+        "filterNotes": [
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          2
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "ccr-fs-legal-entity",
+      "category": "CCR",
+      "shortLabel": "Factor sensitivities · Legal entity",
+      "sourceLabel": "CCR FS_Legal Entity (Top Single Name by FS Type)",
+      "sourceLinkText": "CCR_FS (Single Name) LEGAL ENTITY (14000-P520)",
+      "description": "Top single names and changes by factor sensitivity.",
+      "sourceDescription": [
+        "Top Single Name and top single name changes for Factor sensitivities at Citigroup level",
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+      "owner": {
+        "names": [
+          "Eric Zheng"
+        ],
+        "team": "RISK US CCR DART Weekly Reporting",
+        "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "PFE",
+        "NSE",
+        "FS"
+      ],
+      "filterNotes": [
+        "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        3
+      ],
+      "issues": [
+        "The source title says Legal Entity, while the description repeats Citigroup level. Confirm the scope with the owner before final publication."
+      ],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "ccr-fs-legal-entity",
+        "category": "CCR",
+        "shortLabel": "Factor sensitivities · Legal entity",
+        "sourceLabel": "CCR FS_Legal Entity (Top Single Name by FS Type)",
+        "sourceLinkText": "CCR_FS (Single Name) LEGAL ENTITY (14000-P520)",
+        "description": "Top single names and changes by factor sensitivity.",
+        "sourceDescription": [
+          "Top Single Name and top single name changes for Factor sensitivities at Citigroup level",
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (PFE, NSE and FS)",
+        "owner": {
+          "names": [
+            "Eric Zheng"
+          ],
+          "team": "RISK US CCR DART Weekly Reporting",
+          "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "PFE",
+          "NSE",
+          "FS"
+        ],
+        "filterNotes": [
+          "Filters by industry, IRU, region, country. Filter IRU for Wealth"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          3
+        ],
+        "issues": [
+          "The source title says Legal Entity, while the description repeats Citigroup level. Confirm the scope with the owner before final publication."
+        ],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "country-top-25",
+      "category": "Country",
+      "shortLabel": "Top 25 countries",
+      "sourceLabel": "WCR – Wealth (Top 25 Country)",
+      "sourceLinkText": "WCR – Wealth Top 25 Country",
+      "description": "Top 25 countries by current OSUC, using Obligor Country at Risk.",
+      "sourceDescription": [
+        "Top 25 countries by current OSUC. Country is defined by Obligor Country at Risk",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (PFE, Funded, Unfunded, IG & Non-IG)",
+      "owner": {
+        "names": [
+          "Travis Mazikowski"
+        ],
+        "team": null,
+        "sourceText": "Travis Mazikowski"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "OSUC",
+        "PFE",
+        "Funded",
+        "Unfunded",
+        "IG",
+        "Non-IG"
+      ],
+      "filterNotes": [
+        "Country is defined by Obligor Country at Risk"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        4
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "country-top-25",
+        "category": "Country",
+        "shortLabel": "Top 25 countries",
+        "sourceLabel": "WCR – Wealth (Top 25 Country)",
+        "sourceLinkText": "WCR – Wealth Top 25 Country",
+        "description": "Top 25 countries by current OSUC, using Obligor Country at Risk.",
+        "sourceDescription": [
+          "Top 25 countries by current OSUC. Country is defined by Obligor Country at Risk",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (PFE, Funded, Unfunded, IG & Non-IG)",
+        "owner": {
+          "names": [
+            "Travis Mazikowski"
+          ],
+          "team": null,
+          "sourceText": "Travis Mazikowski"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "OSUC",
+          "PFE",
+          "Funded",
+          "Unfunded",
+          "IG",
+          "Non-IG"
+        ],
+        "filterNotes": [
+          "Country is defined by Obligor Country at Risk"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          4
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "country-ccr",
+      "category": "Country",
+      "shortLabel": "Country exposure · CCR",
+      "sourceLabel": "Country Dashboard (Wealth – CCR only)",
+      "sourceLinkText": "Country Dashboard",
+      "description": "Country PFE and NSE, with the top five counterparties and changes.",
+      "sourceDescription": [
+        "Selected Country Dashboard showing PFE and NSE by Country and the Top 5 Counterparties and changes",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (PFE, NSE)",
+      "owner": {
+        "names": [
+          "Eric Zheng"
+        ],
+        "team": "RISK US CCR DART Weekly Reporting",
+        "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "PFE",
+        "NSE"
+      ],
+      "filterNotes": [],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        4
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "country-ccr",
+        "category": "Country",
+        "shortLabel": "Country exposure · CCR",
+        "sourceLabel": "Country Dashboard (Wealth – CCR only)",
+        "sourceLinkText": "Country Dashboard",
+        "description": "Country PFE and NSE, with the top five counterparties and changes.",
+        "sourceDescription": [
+          "Selected Country Dashboard showing PFE and NSE by Country and the Top 5 Counterparties and changes",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (PFE, NSE)",
+        "owner": {
+          "names": [
+            "Eric Zheng"
+          ],
+          "team": "RISK US CCR DART Weekly Reporting",
+          "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "PFE",
+          "NSE"
+        ],
+        "filterNotes": [],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          4
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "country-consolidated",
+      "category": "Country",
+      "shortLabel": "Consolidated country exposure",
+      "sourceLabel": "Consolidated Country Dashboard (Portfolio Indirect Exposure, Currency-FS)",
+      "sourceLinkText": "CCR Country Consolidated (Country, Indirect, WWR & Country FS) (13080-R001)",
+      "description": "Aggregate country exposure, indirect portfolio JTD and currency factor sensitivities.",
+      "sourceDescription": [
+        "Consolidated views showing aggregate country exposure (Wealth: 1) Portfolio JTD Dashboard (Indirect) and 2) Currency Exposures (Factor Sensitivity)",
+        "Wealth filter criteria: Obligor IRU Coverage Area = Wealth / CAGID IRU Coverage Area = Wealth",
+        "Weekly, Wednesday COB T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard (1. Portfolio JTD-Indirect and 2. Currency Exposure-FS)",
+      "owner": {
+        "names": [
+          "Eric Zheng"
+        ],
+        "team": "RISK US CCR DART Weekly Reporting",
+        "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+      },
+      "cadence": {
+        "frequency": "Weekly",
+        "sourceText": "Weekly, Wednesday COB T+2",
+        "timing": "Wednesday COB",
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "JTD",
+        "FS",
+        "WWR"
+      ],
+      "filterNotes": [
+        "Wealth filter criteria: Obligor IRU Coverage Area = Wealth / CAGID IRU Coverage Area = Wealth"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        4
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "country-consolidated",
+        "category": "Country",
+        "shortLabel": "Consolidated country exposure",
+        "sourceLabel": "Consolidated Country Dashboard (Portfolio Indirect Exposure, Currency-FS)",
+        "sourceLinkText": "CCR Country Consolidated (Country, Indirect, WWR & Country FS) (13080-R001)",
+        "description": "Aggregate country exposure, indirect portfolio JTD and currency factor sensitivities.",
+        "sourceDescription": [
+          "Consolidated views showing aggregate country exposure (Wealth: 1) Portfolio JTD Dashboard (Indirect) and 2) Currency Exposures (Factor Sensitivity)",
+          "Wealth filter criteria: Obligor IRU Coverage Area = Wealth / CAGID IRU Coverage Area = Wealth",
+          "Weekly, Wednesday COB T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard (1. Portfolio JTD-Indirect and 2. Currency Exposure-FS)",
+        "owner": {
+          "names": [
+            "Eric Zheng"
+          ],
+          "team": "RISK US CCR DART Weekly Reporting",
+          "sourceText": "Eric Zheng\n*RISK US CCR DART Weekly Reporting"
+        },
+        "cadence": {
+          "frequency": "Weekly",
+          "sourceText": "Weekly, Wednesday COB T+2",
+          "timing": "Wednesday COB",
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "JTD",
+          "FS",
+          "WWR"
+        ],
+        "filterNotes": [
+          "Wealth filter criteria: Obligor IRU Coverage Area = Wealth / CAGID IRU Coverage Area = Wealth"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          4
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "limits-nprc-excess",
+      "category": "Limits",
+      "shortLabel": "NPRC excesses",
+      "sourceLabel": "NPRC Excess Dashboard",
+      "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/65566/views",
+      "description": "Outstanding NPRC excesses, aging, materiality and month-on-month trends.",
+      "sourceDescription": [
+        "Daily view of all outstanding NPRC excesses at T+2. Provides heat maps by excess aging and materiality (see True Open Workflow tabs) and MoM trending metrics split by risk type, region, and industry.",
+        "Daily T+2"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard",
+      "owner": {
+        "names": [
+          "Alicia Runfola",
+          "Jose Sanchez"
+        ],
+        "team": null,
+        "sourceText": "Alicia Runfola/Jose Sanchez"
+      },
+      "cadence": {
+        "frequency": "Daily",
+        "sourceText": "Daily T+2",
+        "timing": null,
+        "lag": "T+2"
+      },
+      "metricTags": [
+        "NPRC excesses",
+        "Excess aging",
+        "Materiality",
+        "MoM trends"
+      ],
+      "filterNotes": [
+        "Metrics split by risk type, region, and industry"
+      ],
+      "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/65566/views",
+      "urlStatus": "transcribed_unverified",
+      "sourceImages": [
+        5
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "limits-nprc-excess",
+        "category": "Limits",
+        "shortLabel": "NPRC excesses",
+        "sourceLabel": "NPRC Excess Dashboard",
+        "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/65566/views",
+        "description": "Outstanding NPRC excesses, aging, materiality and month-on-month trends.",
+        "sourceDescription": [
+          "Daily view of all outstanding NPRC excesses at T+2. Provides heat maps by excess aging and materiality (see True Open Workflow tabs) and MoM trending metrics split by risk type, region, and industry.",
+          "Daily T+2"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard",
+        "owner": {
+          "names": [
+            "Alicia Runfola",
+            "Jose Sanchez"
+          ],
+          "team": null,
+          "sourceText": "Alicia Runfola/Jose Sanchez"
+        },
+        "cadence": {
+          "frequency": "Daily",
+          "sourceText": "Daily T+2",
+          "timing": null,
+          "lag": "T+2"
+        },
+        "metricTags": [
+          "NPRC excesses",
+          "Excess aging",
+          "Materiality",
+          "MoM trends"
+        ],
+        "filterNotes": [
+          "Metrics split by risk type, region, and industry"
+        ],
+        "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/65566/views",
+        "urlStatus": "transcribed_unverified",
+        "sourceImages": [
+          5
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "limits-utilization",
+      "category": "Limits",
+      "shortLabel": "Portfolio limits utilization",
+      "sourceLabel": "Limits (portfolio level)",
+      "sourceLinkText": "WCR Portfolio Limits Utilization Dashboard – WCR Limits Framework (Industry and Product)",
+      "description": "Exposure against approved limits, RAG status and historical utilization.",
+      "sourceDescription": [
+        "Monitor exposure against approved limits, monitor RAG status, review historical utilization trends against limits and triggers, and identify limit excesses through flexible filtering by legal entity, risk pool, risk metric and limit category"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard",
+      "owner": {
+        "names": [
+          "Mateusz Graczyk"
+        ],
+        "team": "RISK PL Limit Analytics & Reporting Team",
+        "sourceText": "Mateusz Graczyk\n*RISK PL Limit Analytics & Reporting Team"
+      },
+      "cadence": null,
+      "metricTags": [
+        "Exposure",
+        "Limits",
+        "RAG status",
+        "Utilization",
+        "Limit excesses"
+      ],
+      "filterNotes": [
+        "Filter by legal entity, risk pool, risk metric and limit category"
+      ],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        5
+      ],
+      "issues": [
+        "No refresh cadence is stated in the supplied screenshots."
+      ],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "limits-utilization",
+        "category": "Limits",
+        "shortLabel": "Portfolio limits utilization",
+        "sourceLabel": "Limits (portfolio level)",
+        "sourceLinkText": "WCR Portfolio Limits Utilization Dashboard – WCR Limits Framework (Industry and Product)",
+        "description": "Exposure against approved limits, RAG status and historical utilization.",
+        "sourceDescription": [
+          "Monitor exposure against approved limits, monitor RAG status, review historical utilization trends against limits and triggers, and identify limit excesses through flexible filtering by legal entity, risk pool, risk metric and limit category"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard",
+        "owner": {
+          "names": [
+            "Mateusz Graczyk"
+          ],
+          "team": "RISK PL Limit Analytics & Reporting Team",
+          "sourceText": "Mateusz Graczyk\n*RISK PL Limit Analytics & Reporting Team"
+        },
+        "cadence": null,
+        "metricTags": [
+          "Exposure",
+          "Limits",
+          "RAG status",
+          "Utilization",
+          "Limit excesses"
+        ],
+        "filterNotes": [
+          "Filter by legal entity, risk pool, risk metric and limit category"
+        ],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          5
+        ],
+        "issues": [
+          "No refresh cadence is stated in the supplied screenshots."
+        ],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "limits-monitoring",
+      "category": "Limits",
+      "shortLabel": "Portfolio limit excesses",
+      "sourceLabel": "Limits (portfolio level excesses)",
+      "sourceLinkText": "WCR Portfolio Monitoring Dashboard (incl. Wealth limits & triggers excesses)",
+      "description": "Limit breaches, SLA tracking, root causes, remediation and current assignees.",
+      "sourceDescription": [
+        "Monitor limit breaches by breach ID against the applicable SLA, review root cause analyses and remediation plans, and track key workflow information, including relevant dates and current assignees within the LMS workflow"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard",
+      "owner": {
+        "names": [
+          "Mateusz Graczyk"
+        ],
+        "team": "RISK PL Limit Analytics & Reporting Team",
+        "sourceText": "Mateusz Graczyk\n*RISK PL Limit Analytics & Reporting Team"
+      },
+      "cadence": null,
+      "metricTags": [
+        "Limit breaches",
+        "SLA"
+      ],
+      "filterNotes": [],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        5,
+        6
+      ],
+      "issues": [
+        "No refresh cadence is stated in the supplied screenshots."
+      ],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "limits-monitoring",
+        "category": "Limits",
+        "shortLabel": "Portfolio limit excesses",
+        "sourceLabel": "Limits (portfolio level excesses)",
+        "sourceLinkText": "WCR Portfolio Monitoring Dashboard (incl. Wealth limits & triggers excesses)",
+        "description": "Limit breaches, SLA tracking, root causes, remediation and current assignees.",
+        "sourceDescription": [
+          "Monitor limit breaches by breach ID against the applicable SLA, review root cause analyses and remediation plans, and track key workflow information, including relevant dates and current assignees within the LMS workflow"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard",
+        "owner": {
+          "names": [
+            "Mateusz Graczyk"
+          ],
+          "team": "RISK PL Limit Analytics & Reporting Team",
+          "sourceText": "Mateusz Graczyk\n*RISK PL Limit Analytics & Reporting Team"
+        },
+        "cadence": null,
+        "metricTags": [
+          "Limit breaches",
+          "SLA"
+        ],
+        "filterNotes": [],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          5,
+          6
+        ],
+        "issues": [
+          "No refresh cadence is stated in the supplied screenshots."
+        ],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "limits-csl-csc",
+      "category": "Limits",
+      "shortLabel": "Client limits & constraints",
+      "sourceLabel": "Limits (Client Specific Limits and Client Specific Constraints)",
+      "sourceLinkText": "Wealth Monthly CSL and CSC Metrics Dashboard",
+      "description": "Single-name relationships with active CSL/CSC and Wealth month-end excesses.",
+      "sourceDescription": [
+        "Monitor Single Name Relationships with active CSL (Client Specific Limit) and CSC (Client Specific Constraint) and Wealth ME excesses, as well as those resolved post month-end. The detailed information includes Private Bank Primary Product Name, Region, Industry, Rating, Notional, Risk Capital, and Stress Loss (sourced from the EE view in CRC). Additionally, the dashboard provides interactive charts for CSL/CSC analysis"
+      ],
+      "type": "Tableau Dashboard",
+      "sourceType": "Tableau Dashboard",
+      "owner": {
+        "names": [
+          "Mateusz Graczyk"
+        ],
+        "team": "RISK PL Limit Analytics & Reporting Team",
+        "sourceText": "Mateusz Graczyk\n*RISK PL Limit Analytics & Reporting Team"
+      },
+      "cadence": null,
+      "metricTags": [
+        "CSL",
+        "CSC",
+        "ME excesses",
+        "Notional",
+        "Risk Capital",
+        "Stress Loss"
+      ],
+      "filterNotes": [],
+      "url": null,
+      "urlStatus": "target_not_visible",
+      "sourceImages": [
+        6
+      ],
+      "issues": [
+        "Monthly appears in the product link title. The screenshot does not state an explicit refresh schedule or data lag; cadence remains null."
+      ],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "limits-csl-csc",
+        "category": "Limits",
+        "shortLabel": "Client limits & constraints",
+        "sourceLabel": "Limits (Client Specific Limits and Client Specific Constraints)",
+        "sourceLinkText": "Wealth Monthly CSL and CSC Metrics Dashboard",
+        "description": "Single-name relationships with active CSL/CSC and Wealth month-end excesses.",
+        "sourceDescription": [
+          "Monitor Single Name Relationships with active CSL (Client Specific Limit) and CSC (Client Specific Constraint) and Wealth ME excesses, as well as those resolved post month-end. The detailed information includes Private Bank Primary Product Name, Region, Industry, Rating, Notional, Risk Capital, and Stress Loss (sourced from the EE view in CRC). Additionally, the dashboard provides interactive charts for CSL/CSC analysis"
+        ],
+        "type": "Tableau Dashboard",
+        "sourceType": "Tableau Dashboard",
+        "owner": {
+          "names": [
+            "Mateusz Graczyk"
+          ],
+          "team": "RISK PL Limit Analytics & Reporting Team",
+          "sourceText": "Mateusz Graczyk\n*RISK PL Limit Analytics & Reporting Team"
+        },
+        "cadence": null,
+        "metricTags": [
+          "CSL",
+          "CSC",
+          "ME excesses",
+          "Notional",
+          "Risk Capital",
+          "Stress Loss"
+        ],
+        "filterNotes": [],
+        "url": null,
+        "urlStatus": "target_not_visible",
+        "sourceImages": [
+          6
+        ],
+        "issues": [
+          "Monthly appears in the product link title. The screenshot does not state an explicit refresh schedule or data lag; cadence remains null."
+        ],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "wrma-wealth-dashboard",
+      "category": "WRMA Self Service",
+      "shortLabel": "Wealth monthly summary",
+      "sourceLabel": "Wealth Dashboard",
+      "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/71938",
+      "description": "Monthly CGW OSUC, criticized OSUC and DPD trends by segment, product and region.",
+      "sourceDescription": [
+        "Interactive monthly summary dashboard displays CGW OSUC, Criticized OSUC, and DPD trends by segment, product, and region",
+        "Monthly t+20"
+      ],
+      "type": "Dashboard",
+      "sourceType": "Dashboard",
+      "owner": {
+        "names": [
+          "Justin Ieraci"
+        ],
+        "team": "WRMA",
+        "sourceText": "Justin Ieraci\nWRMA"
+      },
+      "cadence": {
+        "frequency": "Monthly",
+        "sourceText": "Monthly t+20",
+        "timing": null,
+        "lag": "T+20"
+      },
+      "metricTags": [
+        "CGW OSUC",
+        "Criticized OSUC",
+        "DPD"
+      ],
+      "filterNotes": [
+        "Trends by segment, product, and region"
+      ],
+      "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/71938",
+      "urlStatus": "transcribed_unverified",
+      "sourceImages": [
+        7
+      ],
+      "issues": [],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "wrma-wealth-dashboard",
+        "category": "WRMA Self Service",
+        "shortLabel": "Wealth monthly summary",
+        "sourceLabel": "Wealth Dashboard",
+        "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/71938",
+        "description": "Monthly CGW OSUC, criticized OSUC and DPD trends by segment, product and region.",
+        "sourceDescription": [
+          "Interactive monthly summary dashboard displays CGW OSUC, Criticized OSUC, and DPD trends by segment, product, and region",
+          "Monthly t+20"
+        ],
+        "type": "Dashboard",
+        "sourceType": "Dashboard",
+        "owner": {
+          "names": [
+            "Justin Ieraci"
+          ],
+          "team": "WRMA",
+          "sourceText": "Justin Ieraci\nWRMA"
+        },
+        "cadence": {
+          "frequency": "Monthly",
+          "sourceText": "Monthly t+20",
+          "timing": null,
+          "lag": "T+20"
+        },
+        "metricTags": [
+          "CGW OSUC",
+          "Criticized OSUC",
+          "DPD"
+        ],
+        "filterNotes": [
+          "Trends by segment, product, and region"
+        ],
+        "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/71938",
+        "urlStatus": "transcribed_unverified",
+        "sourceImages": [
+          7
+        ],
+        "issues": [],
+        "shortcuts": []
+      }
+    },
+    {
+      "id": "wrma-wealth-details",
+      "category": "WRMA Self Service",
+      "shortLabel": "Wealth details workbook",
+      "sourceLabel": "Wealth Details Workbook",
+      "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64177",
+      "description": "Drill into the drivers behind the summary dashboard and Global Metrics report; supports Excel downloads.",
+      "sourceDescription": [
+        "The views in the Details workbook are intended to enable users to drill-down into the granular drivers of activity found in the summary dashboard or Global Metrics report.",
+        "Monthly t+20"
+      ],
+      "type": "Dashboard",
+      "sourceType": "Dashboard (set up for Excel downloads)",
+      "owner": {
+        "names": [
+          "Justin Ieraci"
+        ],
+        "team": "WRMA",
+        "sourceText": "Justin Ieraci\nWRMA"
+      },
+      "cadence": {
+        "frequency": "Monthly",
+        "sourceText": "Monthly t+20",
+        "timing": null,
+        "lag": "T+20"
+      },
+      "metricTags": [],
+      "filterNotes": [],
+      "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64177",
+      "urlStatus": "transcribed_unverified",
+      "sourceImages": [
+        7
+      ],
+      "issues": [],
+      "shortcuts": [
+        {
+          "id": "wrma-cm-details",
+          "shortLabel": "CM Details",
+          "sourceLabel": "CM Details",
+          "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718541",
+          "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718541",
+          "urlStatus": "transcribed_unverified",
+          "sourceImages": [
+            7
+          ],
+          "description": null,
+          "issues": [
+            "No separate description, owner or cadence is supplied for this shortcut; it is nested under Wealth Details Workbook."
+          ]
+        },
+        {
+          "id": "wrma-sbl-collateral",
+          "shortLabel": "SBL Collateral",
+          "sourceLabel": "SBL Collateral",
+          "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718546",
+          "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718546",
+          "urlStatus": "transcribed_unverified",
+          "sourceImages": [
+            7
+          ],
+          "description": null,
+          "issues": [
+            "The source places this shortcut under WRMA Self Service / Wealth Details Workbook, not in the empty Collateral section."
+          ]
+        }
+      ],
+      "sourceSnapshot": {
+        "id": "wrma-wealth-details",
+        "category": "WRMA Self Service",
+        "shortLabel": "Wealth details workbook",
+        "sourceLabel": "Wealth Details Workbook",
+        "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64177",
+        "description": "Drill into the drivers behind the summary dashboard and Global Metrics report; supports Excel downloads.",
+        "sourceDescription": [
+          "The views in the Details workbook are intended to enable users to drill-down into the granular drivers of activity found in the summary dashboard or Global Metrics report.",
+          "Monthly t+20"
+        ],
+        "type": "Dashboard",
+        "sourceType": "Dashboard (set up for Excel downloads)",
+        "owner": {
+          "names": [
+            "Justin Ieraci"
+          ],
+          "team": "WRMA",
+          "sourceText": "Justin Ieraci\nWRMA"
+        },
+        "cadence": {
+          "frequency": "Monthly",
+          "sourceText": "Monthly t+20",
+          "timing": null,
+          "lag": "T+20"
+        },
+        "metricTags": [],
+        "filterNotes": [],
+        "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64177",
+        "urlStatus": "transcribed_unverified",
+        "sourceImages": [
+          7
+        ],
+        "issues": [],
+        "shortcuts": [
+          {
+            "id": "wrma-cm-details",
+            "shortLabel": "CM Details",
+            "sourceLabel": "CM Details",
+            "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718541",
+            "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718541",
+            "urlStatus": "transcribed_unverified",
+            "sourceImages": [
+              7
+            ],
+            "description": null,
+            "issues": [
+              "No separate description, owner or cadence is supplied for this shortcut; it is nested under Wealth Details Workbook."
+            ]
+          },
+          {
+            "id": "wrma-sbl-collateral",
+            "shortLabel": "SBL Collateral",
+            "sourceLabel": "SBL Collateral",
+            "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718546",
+            "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/redirect_to_view/718546",
+            "urlStatus": "transcribed_unverified",
+            "sourceImages": [
+              7
+            ],
+            "description": null,
+            "issues": [
+              "The source places this shortcut under WRMA Self Service / Wealth Details Workbook, not in the empty Collateral section."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrma-wealth-trends",
+      "category": "WRMA Self Service",
+      "shortLabel": "Wealth trend analysis",
+      "sourceLabel": "Wealth Trend Analysis",
+      "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64913",
+      "description": "MCA variance controls supporting the Global Metrics report.",
+      "sourceDescription": [
+        "MCA variance control view that supports the Global Metrics report. This view is migrating to fit-for-purpose controls in Oversight Platform.",
+        "Monthly t+20"
+      ],
+      "type": "Dashboard",
+      "sourceType": "Dashboard",
+      "owner": {
+        "names": [
+          "Justin Ieraci"
+        ],
+        "team": "WRMA",
+        "sourceText": "Justin Ieraci\nWRMA"
+      },
+      "cadence": {
+        "frequency": "Monthly",
+        "sourceText": "Monthly t+20",
+        "timing": null,
+        "lag": "T+20"
+      },
+      "metricTags": [
+        "MCA variance"
+      ],
+      "filterNotes": [],
+      "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64913",
+      "urlStatus": "transcribed_unverified",
+      "sourceImages": [
+        7
+      ],
+      "issues": [
+        "The source says this view is migrating to Oversight Platform. Current availability, replacement URL and migration date are not provided."
+      ],
+      "shortcuts": [],
+      "sourceSnapshot": {
+        "id": "wrma-wealth-trends",
+        "category": "WRMA Self Service",
+        "shortLabel": "Wealth trend analysis",
+        "sourceLabel": "Wealth Trend Analysis",
+        "sourceLinkText": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64913",
+        "description": "MCA variance controls supporting the Global Metrics report.",
+        "sourceDescription": [
+          "MCA variance control view that supports the Global Metrics report. This view is migrating to fit-for-purpose controls in Oversight Platform.",
+          "Monthly t+20"
+        ],
+        "type": "Dashboard",
+        "sourceType": "Dashboard",
+        "owner": {
+          "names": [
+            "Justin Ieraci"
+          ],
+          "team": "WRMA",
+          "sourceText": "Justin Ieraci\nWRMA"
+        },
+        "cadence": {
+          "frequency": "Monthly",
+          "sourceText": "Monthly t+20",
+          "timing": null,
+          "lag": "T+20"
+        },
+        "metricTags": [
+          "MCA variance"
+        ],
+        "filterNotes": [],
+        "url": "https://prod.citirisk.itess.citigroup.net/#/site/Risk/workbooks/64913",
+        "urlStatus": "transcribed_unverified",
+        "sourceImages": [
+          7
+        ],
+        "issues": [
+          "The source says this view is migrating to Oversight Platform. Current availability, replacement URL and migration date are not provided."
+        ],
+        "shortcuts": []
+      }
+    }
+  ],
+  "trash": [],
+  "lastMutation": null
+}
