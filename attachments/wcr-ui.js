@@ -54,8 +54,6 @@ function message(text, label, action) {
   if (label) target.append(button(label, action, 'btn secondary small'));
 }
 function syncDisabled() {
-  $('add-link').disabled = busy || !catalogue || !!unresolved;
-  $('recently-deleted').disabled = busy || !catalogue;
   root.querySelectorAll('[data-mutation]').forEach(node => { node.disabled = busy || !!unresolved; });
   $('resource-form').querySelectorAll('input,textarea,button').forEach(node => {
     node.disabled = busy || (!!unresolved && !node.hasAttribute('data-close') && node.id !== 'form-recovery');
@@ -114,7 +112,6 @@ function render() {
   $('results-title').textContent = activeCategory || (query ? 'Search results' : 'All resources');
   $('results-count').textContent = visible.length + ' resource' + (visible.length === 1 ? '' : 's');
   $('clear-search').hidden = !$('search').value;
-  $('recently-deleted').textContent = 'Recently deleted' + (catalogue.trash.length ? ' (' + catalogue.trash.length + ')' : '');
   $('filters').replaceChildren();
   [{ name: '', label: 'All resources' }, ...catalogue.categories.map(category => ({ name: category.name, label: category.name }))].forEach(category => {
     const control = button(category.label, () => { activeCategory = category.name; render(); }, 'filter');
@@ -176,7 +173,7 @@ function render() {
   if (!visible.length) {
     const empty = el('div', 'empty');
     if (activeCategory === 'Collateral' && !resources.some(resource => resource.category === 'Collateral') && !query) {
-      empty.append(el('h3', '', 'Collateral resources'), el('p', '', 'No resources have been added to this section.'), button('Add first resource', () => openForm(null, 'Collateral'), 'btn primary'));
+      empty.append(el('h3', '', 'Collateral resources'), el('p', '', 'No resources have been added to this section.'));
     } else empty.append(el('h3', '', 'No matching resources'), el('p', '', 'Try another title, metric or owner, or clear the search and filters.'), button('Clear search and filters', () => clearSearch(true), 'btn secondary'));
     $('grid').append(empty);
   }
@@ -236,10 +233,10 @@ function fillForm(resource, category) {
   });
 }
 function clearErrors(kind) { $(kind + '-error').textContent = ''; $(kind + '-recovery').hidden = true; $(kind + '-recovery').onclick = null; }
-function openForm(resource = null, category = activeCategory || 'WCR') {
-  if (busy || unresolved || !catalogue) return;
+function openForm(resource, category = activeCategory || 'WCR') {
+  if (busy || unresolved || !catalogue || !resource) return;
   formResource = resource ? structuredClone(resource) : null; formRevision = catalogue.revision;
-  $('form-title').textContent = resource ? 'Edit resource' : 'Add resource';
+  $('form-title').textContent = 'Edit resource';
   $('form-subtitle').textContent = 'Save changes to the resource catalogue.';
   clearErrors('form'); $('form-draft')?.remove(); fillForm(resource, category); $('form-dialog').showModal();
 }
@@ -255,7 +252,7 @@ function formValues() {
 }
 function formOperation() {
   const fields = formValues();
-  if (!formResource) return { type: 'create', expectedRevision: formRevision, resource: { ...fields, type: 'Dashboard', cadence: fields.cadence ? { sourceText: fields.cadence } : null, shortcuts: [], metricTags: [], filterNotes: [] } };
+  if (!formResource) throw new Error('Choose a resource to edit.');
   const patch = {};
   for (const key of ['shortLabel', 'url', 'category', 'description']) if (fields[key] !== formResource[key]) patch[key] = fields[key];
   if (JSON.stringify(fields.owner.names) !== JSON.stringify(formResource.owner.names) || fields.owner.team !== formResource.owner.team) patch.owner = { ...formResource.owner, ...fields.owner };
@@ -274,7 +271,6 @@ async function reloadConflict(kind) {
     $('form-draft')?.remove(); const details = el('details'); details.id = 'form-draft'; details.open = true; details.append(el('summary', '', 'Your unsaved draft'));
     const list = el('dl', 'detail-value'); draft.forEach(([key, value]) => { list.append(el('dt', '', key), el('dd', '', value)); }); details.append(list); $('form-error').before(details);
   } else if (kind === 'delete') { $('delete-dialog').close(); note('Latest catalogue loaded. Review the resource before deleting it.'); }
-  else renderTrash();
 }
 function mutationError(error, kind, operation, onSuccess) {
   const target = $(kind + '-error'), recovery = $(kind + '-recovery');
@@ -308,24 +304,13 @@ function confirmDelete(resource) {
   deleteResource = resource; deleteRevision = catalogue.revision; clearErrors('delete');
   $('delete-name').textContent = resource.shortLabel; $('delete-dialog').showModal();
 }
-function renderTrash() {
-  const list = $('trash-list'); list.replaceChildren();
-  if (!catalogue.trash.length) { list.append(el('p', 'detail-value', 'No deleted resources.')); return; }
-  catalogue.trash.slice().reverse().forEach(entry => {
-    const row = el('div', 'trash-item'), copy = el('div'); copy.append(el('h3', '', entry.resource.shortLabel), el('p', '', entry.resource.category));
-    const restore = button('Restore', () => mutate({ type: 'restore', id: entry.resource.id, expectedRevision: catalogue.revision }, 'trash', () => { renderTrash(); ($('trash-list').querySelector('button') || $('trash-dialog').querySelector('[data-close]')).focus(); note('Resource restored.'); }), 'btn secondary small');
-    restore.setAttribute('aria-label', 'Restore ' + entry.resource.shortLabel); restore.dataset.mutation = 'true'; row.append(copy, restore); list.append(row);
-  }); syncDisabled();
-}
 $('resource-form').addEventListener('submit', event => {
   event.preventDefault(); if (busy || unresolved) return;
   try { const operation = formOperation(); if (!operation) { $('form-dialog').close(); note('No changes to save.'); return; }
-    mutate(operation, 'form', () => { $('form-dialog').close(); note(operation.type === 'create' ? 'Resource added.' : 'Resource updated.'); $('add-link').focus(); });
+    mutate(operation, 'form', () => { $('form-dialog').close(); note('Resource updated.'); restoreFocus({ resource: operation.id, control: 'edit' }); });
   } catch (error) { $('form-error').textContent = error.message; }
 });
-$('confirm-delete').addEventListener('click', () => { if (deleteResource) mutate({ type: 'delete', id: deleteResource.id, expectedRevision: deleteRevision }, 'delete', () => { $('delete-dialog').close(); note('Resource moved to Recently deleted.'); $('results-title').focus(); }); });
-$('recently-deleted').addEventListener('click', () => { clearErrors('trash'); renderTrash(); $('trash-dialog').showModal(); });
-$('add-link').addEventListener('click', () => openForm());
+$('confirm-delete').addEventListener('click', () => { if (deleteResource) mutate({ type: 'delete', id: deleteResource.id, expectedRevision: deleteRevision }, 'delete', () => { $('delete-dialog').close(); note('Resource deleted.'); $('results-title').focus(); }); });
 $('search').addEventListener('input', render);
 $('search-form').addEventListener('submit', event => { event.preventDefault(); render(); });
 $('clear-search').addEventListener('click', () => clearSearch());

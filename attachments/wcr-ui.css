@@ -17,7 +17,6 @@
 #wcr .brand img { width: 64px; height: 42px; object-fit: contain; }
 #wcr .brand-divider { width: 1px; height: 30px; background: var(--line); }
 #wcr .nav-label { color: var(--blue); font-size: 14px; }
-#wcr .actions { display: flex; gap: 10px; align-items: center; margin-left: auto; }
 #wcr .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 100px; padding: 10px 22px; min-height: 43px; font-size: 14px; font-weight: 700; line-height: 1.35; background: transparent; color: var(--blue); }
 #wcr .btn.primary { color: white; background: var(--blue); border-color: var(--blue); }
 #wcr .btn.primary:hover { background: #1844b2; }
@@ -29,8 +28,9 @@
 
 /* Mosaic's media-first surface and shared pill search. */
 #wcr .surface { max-width: 1560px; margin: 28px auto 44px; background: var(--surface); border-radius: 20px; overflow: hidden; }
-#wcr .page-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 200px; aspect-ratio: 3.45; border-radius: 20px 20px 0 0; background: var(--subtle); }
-#wcr .page-hero > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+#wcr .page-hero { position: relative; isolation: isolate; overflow: hidden; min-width: 0; height: clamp(160px, 18vw, 220px); min-height: 0; max-height: 220px; aspect-ratio: auto; margin: 0; border-radius: 20px 20px 0 0; background: var(--subtle); }
+#wcr .page-hero > img { display: block !important; position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; max-width: 100% !important; max-height: 100% !important; object-fit: cover !important; object-position: center !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
+#wcr .page-hero > img[hidden] { display: none !important; }
 #wcr .banner-label { position: absolute; left: 0; bottom: 0; min-width: 260px; padding: 19px 40px 21px; border-top-right-radius: 22px; background: var(--blue); color: white; font: 400 clamp(24px, 2.3vw, 32px)/1.2 "Citi-Sans-Display", Arial, sans-serif; text-align: center; letter-spacing: -.02em; }
 #wcr .page-body { padding: 40px clamp(32px, 4vw, 60px) 60px; }
 #wcr .intro { max-width: 880px; margin: 0 auto 24px; text-align: center; }
@@ -145,26 +145,18 @@
 #wcr a.details-open svg { width: 16px; height: 16px; }
 #wcr .error:not(:empty) { margin-top: 16px; }
 #wcr .delete-name { font-weight: 700; font-size: 20px; margin-bottom: 18px; overflow-wrap: anywhere; }
-#wcr .trash-item { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-#wcr .trash-item:first-child { padding-top: 0; }
-#wcr .trash-item h3 { font: 700 15px/1.5 "Citi-Sans-Text", Arial, sans-serif; }
-#wcr .trash-item p { color: var(--muted); font-size: 12px; margin-top: 5px; }
-#wcr .trash-item .btn { flex: none; }
 
 /* Layout adaptations keep card reading order unchanged. */
 @media (max-width: 1610px) { #wcr .surface { margin: 28px 24px 40px; } }
 @media (max-width: 1100px) { #wcr .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 800px) { #wcr .page-hero { aspect-ratio: 2.5; } #wcr .banner-label { min-width: 210px; padding: 16px 30px; } #wcr .topbar { padding: 15px 24px; gap: 20px; } }
+@media (max-width: 800px) { #wcr .banner-label { min-width: 210px; padding: 16px 30px; } #wcr .topbar { padding: 15px 24px; gap: 20px; } }
 @media (max-width: 650px) {
   #wcr .grid { grid-template-columns: 1fr; gap: 24px; }
   #wcr .topbar { padding: 14px 18px; gap: 14px; flex-wrap: wrap; }
   #wcr .brand { gap: 12px; font-size: 24px; }
   #wcr .brand img { width: 52px; height: 34px; }
   #wcr .nav-label { display: none; }
-  #wcr .actions { width: 100%; justify-content: flex-end; gap: 6px; }
-  #wcr .actions .btn { padding: 9px 12px; min-height: 38px; font-size: 12px; }
   #wcr .surface { margin: 16px 12px 24px; }
-  #wcr .page-hero { aspect-ratio: 1.8; min-height: 180px; }
   #wcr .banner-label { min-width: 180px; font-size: 26px; padding: 15px 26px; border-top-right-radius: 18px; }
   #wcr .page-body { padding: 30px 18px 36px; }
   #wcr .intro > p:last-child { font-size: 14px; }
@@ -183,7 +175,6 @@
   #wcr .owner { min-height: 0; }
   #wcr .form-grid { grid-template-columns: 1fr; gap: 0; }
   #wcr .dialog-top, #wcr .dialog-body { padding: 20px; }
-  #wcr .trash-item { align-items: flex-start; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #wcr .card-controls { transition: none; } }
 
@@ -191,5 +182,3 @@
 #wcr[data-wcr-deployment][hidden] { display: none !important; }
 #wcr[data-wcr-deployment] { width: 100%; min-width: 0; }
 #wcr[data-wcr-deployment] .surface { max-width: none; margin: 0; }
-#wcr[data-wcr-deployment] .wcr-page-actions { display: flex; justify-content: flex-end; padding: 0 0 18px; }
-#wcr[data-wcr-deployment] .actions { flex-wrap: wrap; }
