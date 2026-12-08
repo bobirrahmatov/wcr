@@ -173,7 +173,7 @@ function render() {
   const landing = portfolioDestination(section?.landingUrl);
   const items = (Array.isArray(section?.items) ? section.items : []).filter(item => portfolioDestination(item.url));
   const hasPortfolio = !!landing && items.length > 0;
-  if (!activeTab || (activeTab === 'portfolio' && !hasPortfolio)) activeTab = hasPortfolio ? 'portfolio' : 'wholesale';
+  if (!activeTab || (activeTab === 'portfolio' && !hasPortfolio)) activeTab = 'wholesale';
   $('tab-portfolio').disabled = !hasPortfolio;
   root.querySelectorAll('[data-resource-tab]').forEach(tab => {
     const selected = tab.dataset.resourceTab === activeTab;
