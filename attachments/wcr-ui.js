@@ -112,57 +112,29 @@ function setCardActions(id, open, restore = false) {
   if (restore) [...$('grid').querySelectorAll('[data-resource-id]')].find(card => card.dataset.resourceId === id)?.querySelector('.card-menu-toggle')?.focus();
 }
 // PAL destinations stay separate from the WCR catalogue and its edit controls.
-let portfolioSignature = null, portfolioTarget = null;
+let activeTab = null;
 function portfolioDestination(value) {
   if (typeof value !== 'string' || /[\s\\]/.test(value)) return null;
   if (typeof value === 'string' && /^\/confluence\/pages\/viewpage\.action\?pageId=[1-9][0-9]*$/.test(value)) return value;
   return safeDestination(value);
 }
-function updatePortfolioPosition() {
-  const track = $('portfolio-track'), cards = [...track.children];
-  if (!cards.length) return;
-  const left = track.scrollLeft, max = Math.max(0, track.scrollWidth - track.clientWidth);
-  $('portfolio-prev').disabled = left <= 2;
-  $('portfolio-next').disabled = left >= max - 2;
-  if (portfolioTarget !== null && Math.abs(left - portfolioTarget) <= 2) portfolioTarget = null;
-  const bounds = track.getBoundingClientRect();
-  const visible = cards.map((card, index) => ({ index, rect: card.getBoundingClientRect() }))
-    .filter(({ rect }) => rect.left + rect.width / 2 >= bounds.left && rect.left + rect.width / 2 <= bounds.right);
-  const first = visible[0]?.index ?? 0, last = visible.at(-1)?.index ?? first;
-  $('portfolio-position').textContent = (first === last ? String(first + 1) : (first + 1) + '–' + (last + 1)) + ' of ' + cards.length;
+function selectResourceTab(value, focus = false) {
+  const tab = $('tab-' + value);
+  if (!tab || tab.disabled) return;
+  activeTab = value;
+  setCardActions(null, false);
+  render();
+  if (focus) tab.focus();
 }
-function movePortfolio(direction) {
-  const track = $('portfolio-track'), cards = [...track.children];
-  if (!cards.length) return;
-  const max = Math.max(0, track.scrollWidth - track.clientWidth);
-  const left = portfolioTarget ?? track.scrollLeft;
-  const start = cards[0].getBoundingClientRect().left;
-  const offsets = cards.map(card => card.getBoundingClientRect().left - start);
-  let target;
-  if (direction === 'start') target = 0;
-  else if (direction === 'end') target = max;
-  else if (direction > 0) target = offsets.find(offset => offset > left + 2) ?? max;
-  else target = offsets.filter(offset => offset < left - 2).at(-1) ?? 0;
-  portfolioTarget = Math.max(0, Math.min(max, target));
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  track.scrollTo({ left: portfolioTarget, behavior: reduced ? 'instant' : 'smooth' });
-}
-function renderPortfolio() {
-  const section = catalogue.portfolioMonitoring;
-  const signature = JSON.stringify(section || null);
-  if (signature === portfolioSignature) return;
-  portfolioSignature = signature;
-  const track = $('portfolio-track');
-  track.replaceChildren(); portfolioTarget = null; track.scrollLeft = 0;
-  const landing = portfolioDestination(section?.landingUrl);
-  const items = (Array.isArray(section?.items) ? section.items : []).filter(item => portfolioDestination(item.url));
-  $('portfolio-monitoring').hidden = !landing || !items.length;
-  if (!landing || !items.length) return;
-  $('portfolio-title').textContent = section.title;
-  track.setAttribute('aria-label', section.title + ' dashboards');
-  $('portfolio-landing').href = landing;
+function renderPortfolio(items, landing, query) {
+  const grid = $('portfolio-grid');
+  grid.replaceChildren();
+  if (landing) $('portfolio-landing').href = landing;
+  else $('portfolio-landing').removeAttribute('href');
   $('portfolio-landing').setAttribute('aria-label', 'View PAL landing page in a new tab');
-  items.forEach((item, index) => {
+  const tokens = query.split(/\s+/).filter(Boolean);
+  const visible = items.filter(item => tokens.every(token => (item.title + ' ' + item.group).toLowerCase().includes(token)));
+  visible.forEach((item, index) => {
     const card = el('a', 'portfolio-card');
     card.href = portfolioDestination(item.url); card.target = '_blank'; card.rel = 'noopener noreferrer';
     card.dataset.portfolioId = item.id;
@@ -183,21 +155,39 @@ function renderPortfolio() {
     const action = el('span', 'portfolio-open', 'Open dashboard');
     action.append(icon('<path d="M7 17 17 7M7 7h10v10"/>'));
     card.append(cover, el('span', 'portfolio-group', item.group), el('h3', '', item.title), action);
-    track.append(card);
+    grid.append(card);
   });
-  updatePortfolioPosition();
+  if (!visible.length) {
+    const empty = el('div', 'empty');
+    empty.append(el('h3', '', 'No matching dashboards'), el('p', '', 'Try another dashboard name or clear your search.'), button('Clear search', () => clearSearch(), 'btn secondary'));
+    grid.append(empty);
+  }
+  return visible.length;
 }
 function render() {
   if (!catalogue) return;
-  renderPortfolio();
   const key = focusKey(document.activeElement);
   const resources = catalogue.resources, query = $('search').value.toLowerCase().trim();
   const visible = resources.filter(resource => (!activeCategory || resource.category === activeCategory) && matches(resource, query));
-  $('results-title').textContent = activeCategory || (query ? 'Search results' : 'All resources');
-  $('results-count').textContent = visible.length + ' resource' + (visible.length === 1 ? '' : 's');
+  const section = catalogue.portfolioMonitoring;
+  const landing = portfolioDestination(section?.landingUrl);
+  const items = (Array.isArray(section?.items) ? section.items : []).filter(item => portfolioDestination(item.url));
+  const hasPortfolio = !!landing && items.length > 0;
+  if (!activeTab || (activeTab === 'portfolio' && !hasPortfolio)) activeTab = hasPortfolio ? 'portfolio' : 'wholesale';
+  $('tab-portfolio').disabled = !hasPortfolio;
+  root.querySelectorAll('[data-resource-tab]').forEach(tab => {
+    const selected = tab.dataset.resourceTab === activeTab;
+    tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1;
+  });
+  $('portfolio-monitoring').hidden = activeTab !== 'portfolio';
+  $('wholesale-risk').hidden = activeTab !== 'wholesale';
+  const portfolioCount = renderPortfolio(hasPortfolio ? items : [], landing, query);
+  $('results-count').textContent = activeTab === 'portfolio'
+    ? portfolioCount + ' dashboard' + (portfolioCount === 1 ? '' : 's')
+    : visible.length + ' resource' + (visible.length === 1 ? '' : 's');
   $('clear-search').hidden = !$('search').value;
   $('filters').replaceChildren();
-  [{ name: '', label: 'All resources' }, ...catalogue.categories.map(category => ({ name: category.name, label: category.name }))].forEach(category => {
+  [{ name: '', label: 'All categories' }, ...catalogue.categories.map(category => ({ name: category.name, label: category.name }))].forEach(category => {
     const control = button(category.label, () => { activeCategory = category.name; render(); }, 'filter');
     control.dataset.category = category.name;
     control.setAttribute('aria-pressed', String(activeCategory === category.name));
@@ -403,18 +393,20 @@ $('confirm-delete').addEventListener('click', () => { if (deleteResource) mutate
 $('search').addEventListener('input', render);
 $('search-form').addEventListener('submit', event => { event.preventDefault(); render(); });
 $('clear-search').addEventListener('click', () => clearSearch());
-$('portfolio-prev').addEventListener('click', () => movePortfolio(-1));
-$('portfolio-next').addEventListener('click', () => movePortfolio(1));
-$('portfolio-track').addEventListener('scroll', updatePortfolioPosition, { passive: true });
-$('portfolio-track').addEventListener('scrollend', () => { portfolioTarget = null; updatePortfolioPosition(); });
-['pointerdown', 'wheel', 'touchstart'].forEach(type => $('portfolio-track').addEventListener(type, () => { portfolioTarget = null; }, { passive: true }));
-$('portfolio-track').addEventListener('keydown', event => {
-  const direction = { ArrowLeft: -1, ArrowRight: 1, Home: 'start', End: 'end' }[event.key];
-  if (direction === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
-  event.preventDefault(); movePortfolio(direction);
+root.querySelectorAll('[data-resource-tab]').forEach(tab => tab.addEventListener('click', () => selectResourceTab(tab.dataset.resourceTab)));
+$('resource-tabs').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const tabs = [...$('resource-tabs').querySelectorAll('[role=tab]')].filter(tab => !tab.disabled);
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  let next;
+  if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+  else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = tabs.length - 1;
+  else return;
+  event.preventDefault(); selectResourceTab(tabs[next].dataset.resourceTab, true);
 });
-if (window.ResizeObserver) new ResizeObserver(() => { portfolioTarget = null; updatePortfolioPosition(); }).observe($('portfolio-track'));
-else window.addEventListener('resize', updatePortfolioPosition);
 root.querySelectorAll('[data-close]').forEach(control => control.addEventListener('click', () => control.closest('dialog').close()));
 root.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); }));
 root.addEventListener('keydown', event => {

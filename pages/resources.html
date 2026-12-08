@@ -4,16 +4,21 @@
 
 <main class="surface"><div class="page-hero"><img data-wcr-banner alt="" width="1920" height="640"><div class="banner-label">WCR</div></div><div class="page-body">
 <div class="intro"><h1>WCR Resources</h1><p class="lead">Your risk resources, in one place.</p></div>
-<section class="portfolio-monitoring" id="portfolio-monitoring" aria-labelledby="portfolio-title" hidden>
-<div class="portfolio-heading"><div><h2 id="portfolio-title">Portfolio Monitoring</h2><p>Explore the PAL dashboards.</p></div><a id="portfolio-landing" class="portfolio-landing" target="_blank" rel="noopener noreferrer">View PAL landing page <span aria-hidden="true">↗</span></a></div>
-<p class="sr" id="portfolio-help">Use the arrow buttons, swipe, or use Left and Right arrow keys to browse. Home and End move to the first and last dashboards. Links open in a new tab.</p>
-<div id="portfolio-track" class="portfolio-track" tabindex="0" role="region" aria-label="Portfolio Monitoring dashboards" aria-describedby="portfolio-help"></div>
-<div class="portfolio-navigation"><p id="portfolio-position" aria-live="polite" aria-atomic="true"></p><div class="portfolio-arrows"><button id="portfolio-prev" type="button" aria-label="Previous dashboards" aria-controls="portfolio-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><button id="portfolio-next" type="button" aria-label="Next dashboards" aria-controls="portfolio-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></div>
-</section>
 <form id="search-form" class="search-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><label class="sr" for="search">Search resources, metrics or owners</label><input id="search" type="search" placeholder="Search resources, metrics or owners" autocomplete="off"><button type="button" class="search-clear" id="clear-search" aria-label="Clear search" hidden>×</button><button class="btn primary search-submit" type="submit">Search</button></form>
-<nav class="filters" id="filters" aria-label="Resource categories"></nav>
 <div class="catalogue-message" id="catalogue-message" role="status" hidden></div>
-<div class="section-top"><h2 id="results-title" tabindex="-1">All resources</h2><p id="results-count" aria-live="polite"></p></div><div class="grid" id="grid" aria-busy="true"><div class="empty">Loading resources…</div></div><p class="footnote">Cadence describes the reporting schedule, not current freshness.</p>
+<div class="section-top catalogue-heading"><h2 id="results-title" tabindex="-1">All resources</h2><p id="results-count" aria-live="polite"></p></div>
+<div id="resource-tabs" class="resource-tabs" role="tablist" aria-label="Resource collections">
+<button type="button" role="tab" id="tab-portfolio" data-resource-tab="portfolio" aria-selected="false" aria-controls="portfolio-monitoring" tabindex="-1" disabled>Portfolio Monitoring</button>
+<button type="button" role="tab" id="tab-wholesale" data-resource-tab="wholesale" aria-selected="true" aria-controls="wholesale-risk" tabindex="0">Wholesale Risk</button>
+</div>
+<section id="portfolio-monitoring" role="tabpanel" aria-labelledby="tab-portfolio" tabindex="0" hidden>
+<div class="portfolio-heading"><p>Explore the PAL dashboards.</p><a id="portfolio-landing" class="portfolio-landing" target="_blank" rel="noopener noreferrer">View PAL landing page <span aria-hidden="true">↗</span></a></div>
+<div id="portfolio-grid" class="portfolio-grid"></div>
+</section>
+<section id="wholesale-risk" role="tabpanel" aria-labelledby="tab-wholesale" tabindex="0">
+<nav class="filters" id="filters" aria-label="Resource categories"></nav>
+<div class="grid" id="grid" aria-busy="true"><div class="empty">Loading resources…</div></div><p class="footnote">Cadence describes the reporting schedule, not current freshness.</p>
+</section>
 </div></main><div class="status" id="status" role="status" aria-live="polite"></div>
 <dialog id="details-dialog" aria-labelledby="details-title"><div class="dialog-top"><div><h2 id="details-title"></h2><p id="details-subtitle"></p></div><button class="close" aria-label="Close resource details" data-close>×</button></div><div class="dialog-body" id="details-body"></div><div class="dialog-footer"><button class="btn secondary" data-close>Close details</button></div></dialog>
 <dialog id="form-dialog" aria-labelledby="form-title"><div class="dialog-top"><div><h2 id="form-title">Edit resource</h2><p id="form-subtitle">Save changes to the shared resource catalogue.</p></div><button class="close" aria-label="Close resource form" data-close>×</button></div><form id="resource-form"><div class="dialog-body"><label class="field">Title <span aria-hidden="true">*</span><input name="title" required maxlength="120"></label><label class="field">Destination URL <span id="url-required" aria-hidden="true">*</span><input name="url" type="url" placeholder="https://…"></label><fieldset><legend>Section *</legend><div class="radio-group" id="category-options"></div></fieldset><label class="field">Short description<textarea name="description" maxlength="600"></textarea></label><div class="form-grid"><label class="field">Owner names<input name="owner" maxlength="500" placeholder="Separate names with /"></label><label class="field">Reporting cadence<input name="cadence" placeholder="For example, weekly · T+2" maxlength="80"></label></div><label class="field">Owner team<input name="team" maxlength="500"></label><p class="error" id="form-error" role="alert"></p><button class="btn secondary small" type="button" id="form-recovery" hidden></button></div><div class="dialog-footer"><button class="btn secondary" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="form-save">Save resource</button></div></form></dialog>
