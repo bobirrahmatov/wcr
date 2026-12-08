@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "metadata": {
     "title": "WCR resource catalogue",
     "schemaVersion": 1,
@@ -1524,5 +1524,88 @@
     }
   ],
   "trash": [],
-  "lastMutation": null
+  "lastMutation": null,
+  "portfolioMonitoring": {
+    "title": "Portfolio Monitoring",
+    "landingUrl": "/confluence/pages/viewpage.action?pageId=3782729579",
+    "items": [
+      {
+        "id": "pal-portfolio",
+        "title": "Portfolio Overview",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008171",
+        "group": "Portfolio & relationships",
+        "image": "wcr-card-01.webp"
+      },
+      {
+        "id": "pal-deepdive",
+        "title": "Relationship Deep Dive",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008237",
+        "group": "Portfolio & relationships",
+        "image": "wcr-card-07.webp"
+      },
+      {
+        "id": "pal-overview",
+        "title": "Underwriter Summary",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008198",
+        "group": "Underwriting",
+        "image": "wcr-card-11.webp"
+      },
+      {
+        "id": "pal-workload",
+        "title": "Underwriter Workload",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008221",
+        "group": "Underwriting",
+        "image": "wcr-card-12.webp"
+      },
+      {
+        "id": "pal-covenants",
+        "title": "Covenants",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008265",
+        "group": "Credit monitoring",
+        "image": "wcr-card-03.webp"
+      },
+      {
+        "id": "pal-activity",
+        "title": "Covenants Activity",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008280",
+        "group": "Credit monitoring",
+        "image": "wcr-card-04.webp"
+      },
+      {
+        "id": "pal-ccm",
+        "title": "CCM",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008303",
+        "group": "Credit monitoring",
+        "image": "wcr-card-05.webp"
+      },
+      {
+        "id": "pal-ca",
+        "title": "CA Expiration",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008325",
+        "group": "Credit monitoring",
+        "image": "wcr-card-06.webp"
+      },
+      {
+        "id": "pal-facility",
+        "title": "Facility Maturity",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008340",
+        "group": "Credit monitoring",
+        "image": "wcr-card-08.webp"
+      },
+      {
+        "id": "pal-insurance",
+        "title": "Insurances",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008348",
+        "group": "Credit monitoring",
+        "image": "wcr-card-09.webp"
+      },
+      {
+        "id": "pal-appraisals",
+        "title": "Appraisals",
+        "url": "/confluence/pages/viewpage.action?pageId=3977008352",
+        "group": "Credit monitoring",
+        "image": "wcr-card-10.webp"
+      }
+    ]
+  }
 }

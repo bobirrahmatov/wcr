@@ -41,6 +41,28 @@
     if (value === undefined || value === null) return;
     if (typeof value !== 'string' || value.length > 160 || value.includes('..') || !/^[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpe?g)$/i.test(value)) throw fault('Use a simple WebP, PNG or JPEG attachment filename of 160 characters or fewer.');
   }
+  function portfolioURL(value) {
+    text(value, 'Portfolio Monitoring URL', 2048, true);
+    // Only this section accepts native relative links; normal resource URLs
+    // retain their existing absolute-URL contract.
+    if (/^\/confluence\/pages\/viewpage\.action\?pageId=[1-9][0-9]*$/.test(value) && !/\s/.test(value)) return;
+    validURL(value);
+  }
+  function portfolioMonitoring(value) {
+    if (!object(value)) throw fault('Portfolio Monitoring must be a valid section.');
+    text(value.title, 'Portfolio Monitoring title', 120, true);
+    portfolioURL(value.landingUrl);
+    if (!Array.isArray(value.items) || value.items.length > 100) throw fault('Portfolio Monitoring must contain at most 100 links.');
+    const ids = new Set();
+    for (const item of value.items) {
+      if (!object(item) || typeof item.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,119}$/.test(item.id) || /\s/.test(item.id) || ids.has(item.id)) throw fault('Each Portfolio Monitoring link needs a unique valid ID.');
+      ids.add(item.id);
+      text(item.title, 'Portfolio Monitoring link title', 240, true);
+      text(item.group, 'Portfolio Monitoring group', 120, true);
+      portfolioURL(item.url);
+      validImage(item.image);
+    }
+  }
   function resource(value, names, ids, nested = false) {
     if (!object(value) || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,119}$/.test(value.id || '') || ids.has(value.id)) throw fault('Each resource needs a unique valid ID.');
     ids.add(value.id);
@@ -82,6 +104,7 @@
       if (!object(entry) || !Number.isSafeInteger(entry.index) || entry.index < 0 || !Number.isFinite(Date.parse(entry.deletedAt))) throw fault('A deleted resource is invalid.');
       resource(entry.resource, names, ids);
     }
+    if (Object.hasOwn(value, 'portfolioMonitoring')) portfolioMonitoring(value.portfolioMonitoring);
     return value;
   }
   function defaults(input) {

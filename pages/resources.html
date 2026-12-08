@@ -4,6 +4,12 @@
 
 <main class="surface"><div class="page-hero"><img data-wcr-banner alt="" width="1920" height="640"><div class="banner-label">WCR</div></div><div class="page-body">
 <div class="intro"><h1>WCR Resources</h1><p class="lead">Your risk resources, in one place.</p></div>
+<section class="portfolio-monitoring" id="portfolio-monitoring" aria-labelledby="portfolio-title" hidden>
+<div class="portfolio-heading"><div><h2 id="portfolio-title">Portfolio Monitoring</h2><p>Explore the PAL dashboards.</p></div><a id="portfolio-landing" class="portfolio-landing" target="_blank" rel="noopener noreferrer">View PAL landing page <span aria-hidden="true">↗</span></a></div>
+<p class="sr" id="portfolio-help">Use the arrow buttons, swipe, or use Left and Right arrow keys to browse. Home and End move to the first and last dashboards. Links open in a new tab.</p>
+<div id="portfolio-track" class="portfolio-track" tabindex="0" role="region" aria-label="Portfolio Monitoring dashboards" aria-describedby="portfolio-help"></div>
+<div class="portfolio-navigation"><p id="portfolio-position" aria-live="polite" aria-atomic="true"></p><div class="portfolio-arrows"><button id="portfolio-prev" type="button" aria-label="Previous dashboards" aria-controls="portfolio-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><button id="portfolio-next" type="button" aria-label="Next dashboards" aria-controls="portfolio-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></div>
+</section>
 <form id="search-form" class="search-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><label class="sr" for="search">Search resources, metrics or owners</label><input id="search" type="search" placeholder="Search resources, metrics or owners" autocomplete="off"><button type="button" class="search-clear" id="clear-search" aria-label="Clear search" hidden>×</button><button class="btn primary search-submit" type="submit">Search</button></form>
 <nav class="filters" id="filters" aria-label="Resource categories"></nav>
 <div class="catalogue-message" id="catalogue-message" role="status" hidden></div>
